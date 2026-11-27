@@ -117,7 +117,7 @@ export function KnowledgeView() {
     setNewContent("")
     setNewSnippet("")
 
-    setToastMessage(`⚡ Policy "${newArticle.id}" created & indexed into Vector RAG engine!`)
+    setToastMessage(`Policy "${newArticle.id}" created & indexed into Vector RAG engine!`)
     setTimeout(() => setToastMessage(null), 3000)
   }
 
@@ -125,7 +125,7 @@ export function KnowledgeView() {
     <div className="space-y-6 font-sans relative">
       {/* Toast Feedback */}
       {toastMessage && (
-        <div className="fixed top-6 right-6 z-50 px-4 py-3 rounded-2xl bg-emerald-600 text-white text-xs font-bold shadow-2xl flex items-center gap-2 animate-bounce">
+        <div className="fixed top-6 right-6 z-50 px-4 py-3 rounded-lg bg-emerald-600 text-white text-xs font-bold shadow-lg flex items-center gap-2 animate-bounce">
           <CheckCircle2 className="w-4 h-4" />
           <span>{toastMessage}</span>
         </div>
@@ -139,7 +139,7 @@ export function KnowledgeView() {
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-bold shadow-xs">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-bold shadow-xs">
             <Sparkles className="w-4 h-4" />
             <span>Vector RAG Active</span>
           </div>
@@ -147,10 +147,10 @@ export function KnowledgeView() {
           {isTechLead && (
             <button
               onClick={() => setIsAddModalOpen(true)}
-              className="flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl gradient-btn shadow-md hover:scale-105 transition-all cursor-pointer text-white"
+              className="flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-md gradient-btn shadow-md hover:scale-105 transition-all cursor-pointer text-white"
             >
               <Plus className="w-4 h-4" />
-              <span>➕ Add Policy / Rule (Admin Only)</span>
+              <span>Add Policy / Rule (Admin Only)</span>
             </button>
           )}
         </div>
@@ -158,11 +158,11 @@ export function KnowledgeView() {
 
       {/* Add Policy Modal */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="w-full max-w-lg theme-card rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 shadow-2xl space-y-4"
+            className="w-full max-w-lg theme-card rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 shadow-lg space-y-4"
           >
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
               <div className="flex items-center gap-2">
@@ -186,7 +186,7 @@ export function KnowledgeView() {
                   placeholder="e.g. VIP Customer Express Replacement Guarantee"
                   value={newTitle}
                   onChange={e => setNewTitle(e.target.value)}
-                  className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-xl px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:outline-none"
+                  className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-md px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
 
@@ -195,7 +195,7 @@ export function KnowledgeView() {
                 <select
                   value={newCategory}
                   onChange={e => setNewCategory(e.target.value as any)}
-                  className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-xl px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:outline-none"
+                  className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-md px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:outline-none"
                 >
                   <option value="Refunds">Refunds</option>
                   <option value="Shipping">Shipping</option>
@@ -212,7 +212,7 @@ export function KnowledgeView() {
                   placeholder="Describe the policy rule, eligibility criteria, and operational guidelines..."
                   value={newContent}
                   onChange={e => setNewContent(e.target.value)}
-                  className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-xl p-3 text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:outline-none"
+                  className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-md p-3 text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
 
@@ -223,7 +223,7 @@ export function KnowledgeView() {
                   placeholder="Standardized customer response template for agents to copy/paste..."
                   value={newSnippet}
                   onChange={e => setNewSnippet(e.target.value)}
-                  className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-xl p-3 text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:outline-none font-mono"
+                  className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-md p-3 text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:outline-none font-mono"
                 />
               </div>
 
@@ -231,15 +231,15 @@ export function KnowledgeView() {
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="flex-1 py-2.5 rounded-xl border border-[var(--border-subtle)] text-[var(--text-secondary)] font-bold hover:bg-[var(--bg-hover)]"
+                  className="flex-1 py-2.5 rounded-md border border-[var(--border-subtle)] text-[var(--text-secondary)] font-bold hover:bg-[var(--bg-hover)]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 rounded-xl gradient-btn text-white font-bold shadow-md"
+                  className="flex-1 py-2.5 rounded-md gradient-btn text-white font-bold shadow-md"
                 >
-                  ⚡ Save & Index Policy
+                  Save & Index Policy
                 </button>
               </div>
             </form>
@@ -256,11 +256,11 @@ export function KnowledgeView() {
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Search company policies, refund terms, shipping SLAs..."
-            className="w-full bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl pl-10 pr-4 py-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
+            className="w-full bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-md pl-10 pr-4 py-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
           />
         </div>
 
-        <div className="flex gap-1.5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1 rounded-xl shadow-xs">
+        <div className="flex gap-1.5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1 rounded-md shadow-xs">
           {["all", "Refunds", "Shipping", "Account"].map(cat => (
             <button
               key={cat}
@@ -284,7 +284,7 @@ export function KnowledgeView() {
             key={article.id}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="theme-card rounded-2xl p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm space-y-3 flex flex-col justify-between"
+            className="theme-card rounded-lg p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm space-y-3 flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-2">
@@ -318,7 +318,7 @@ export function KnowledgeView() {
                   )}
                 </button>
               </div>
-              <p className="text-[11px] text-[var(--text-muted)] italic bg-[var(--bg-base)] p-2.5 rounded-xl border border-[var(--border-subtle)] font-mono leading-relaxed">
+              <p className="text-[11px] text-[var(--text-muted)] italic bg-[var(--bg-base)] p-2.5 rounded-md border border-[var(--border-subtle)] font-mono leading-relaxed">
                 "{article.templateSnippet}"
               </p>
             </div>

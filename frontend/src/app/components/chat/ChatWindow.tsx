@@ -27,10 +27,10 @@ interface ChatWindowProps {
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1"
 
 const SUGGESTIONS = [
-  { label: "💳 Request a Refund", value: "I would like to request a refund for order #12345." },
-  { label: "📦 Track Package Status", value: "Can you help me check the delivery status of my package?" },
-  { label: "🛠️ Technical Troubleshooting", value: "My product is having connection issues, how do I reset it?" },
-  { label: "👤 Account & Subscription", value: "I need assistance changing my subscription plan details." },
+  { label: "Request a Refund", value: "I would like to request a refund for order #12345." },
+  { label: "Track Package Status", value: "Can you help me check the delivery status of my package?" },
+  { label: "Technical Troubleshooting", value: "My product is having connection issues, how do I reset it?" },
+  { label: "Account & Subscription", value: "I need assistance changing my subscription plan details." },
 ]
 
 function newSessionId(): string {
@@ -43,7 +43,7 @@ function newSessionId(): string {
 const WELCOME_MESSAGE = (sid: string): Message => ({
   id: "welcome",
   role: "assistant",
-  content: "Hello! Welcome to Customer Support Concierge. I'm your dedicated support specialist. How can I assist you with your orders, refunds, billing, or technical queries today?",
+  content: "Hi, you're through to the ISE support desk. Tell me what's going on (an order, a refund, a bill, something that stopped working) and the right agents will pick it up.",
   timestamp: new Date(),
   agent: "Support Concierge",
   intent: "general",
@@ -210,9 +210,11 @@ export default function ChatWindow({ userId: propUserId }: ChatWindowProps) {
                     : m
                 ))
               } else if (data.error) {
+                // Raw provider errors are for staff logs, not customers.
+                console.warn("[ISE] chat stream error:", data.error)
                 setMessages(prev => prev.map(m =>
                   m.id === assistantMsgId
-                    ? { ...m, content: `⚠️ ${data.error}`, isStreaming: false }
+                    ? { ...m, content: "Sorry, the desk hit a snag answering that. Please try again in a moment, or ask for a human and we'll pick it up.", isStreaming: false }
                     : m
                 ))
               }
@@ -261,13 +263,13 @@ export default function ChatWindow({ userId: propUserId }: ChatWindowProps) {
     }
   }
 
-  const isChatClosed = messages.length > 0 && messages[messages.length - 1]?.content?.includes("🔒 **Ticket Closed**")
+  const isChatClosed = messages.length > 0 && messages[messages.length - 1]?.content?.includes("**Ticket Closed**")
 
   const handleReopenCustomerChat = () => {
     const reopenedMsg: Message = {
       id: `assistant-${Date.now()}`,
       role: "assistant",
-      content: "🔓 **Session Reopened**: Your support chat has been reopened. How can we assist you further with your request?",
+      content: "**Session Reopened**: Your support chat has been reopened. How can we assist you further with your request?",
       timestamp: new Date(),
       agent: "Support Concierge",
       intent: "general",
@@ -285,7 +287,7 @@ export default function ChatWindow({ userId: propUserId }: ChatWindowProps) {
         <div className="flex items-center gap-2">
           <span className={`w-2 h-2 rounded-full ${connectionStatus === "online" ? "bg-emerald-500 animate-pulse" : "bg-amber-500"}`} />
           <span className="font-semibold text-[var(--text-secondary)]">
-            {connectionStatus === "online" ? "24/7 Support Concierge Active" : "Connecting to Support..."}
+            {connectionStatus === "online" ? "Support desk open" : "Connecting…"}
           </span>
           <span className="text-[10px] text-[var(--text-muted)] hidden sm:inline">| Support Session</span>
         </div>
@@ -295,9 +297,9 @@ export default function ChatWindow({ userId: propUserId }: ChatWindowProps) {
           {isChatClosed && (
             <button
               onClick={handleReopenCustomerChat}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all shadow-xs"
+              className="flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all shadow-xs"
             >
-              <span>🔓 Reopen Chat</span>
+              <span>Reopen Chat</span>
             </button>
           )}
 
@@ -305,18 +307,18 @@ export default function ChatWindow({ userId: propUserId }: ChatWindowProps) {
           {isStaff && (
             <button
               onClick={() => setIsInspectorOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 hover:bg-indigo-500/20 transition-all shadow-xs"
+              className="flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 hover:bg-indigo-500/20 transition-all shadow-xs"
             >
-              <span>🤖 Staff Inspector</span>
+              <span>Inspect agents</span>
             </button>
           )}
 
           {/* Start New Session */}
           <button
             onClick={handleNewChat}
-            className="flex items-center gap-1.5 px-3 py-1 rounded-xl theme-card border border-[var(--border-default)] hover:bg-[var(--bg-hover)] text-xs font-semibold transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1 rounded-md theme-card border border-[var(--border-default)] hover:bg-[var(--bg-hover)] text-xs font-semibold transition-colors"
           >
-            <span>✨ Clear / New Chat</span>
+            <span>New conversation</span>
           </button>
         </div>
       </div>
@@ -341,15 +343,13 @@ export default function ChatWindow({ userId: propUserId }: ChatWindowProps) {
           {/* Quick Suggestion Chips */}
           {!isChatClosed && messages.length <= 2 && (
             <div className="px-4 py-2 max-w-4xl w-full mx-auto">
-              <span className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-2 block px-1">
-                Suggested Support Actions:
-              </span>
+              <span className="eyebrow mb-2 block px-1">Common requests</span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {SUGGESTIONS.map((sug, i) => (
                   <button
                     key={i}
                     onClick={() => sendMessage(sug.value)}
-                    className="text-left px-3.5 py-2.5 rounded-xl theme-card text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-all font-medium flex items-center justify-between border border-[var(--border-subtle)]"
+                    className="text-left px-3.5 py-2.5 rounded-md theme-card text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-all font-medium flex items-center justify-between border border-[var(--border-subtle)]"
                   >
                     <span>{sug.label}</span>
                     <svg className="w-3.5 h-3.5 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -364,7 +364,7 @@ export default function ChatWindow({ userId: propUserId }: ChatWindowProps) {
           {/* Input Bar or Closed Session Reopen Banner */}
           <div className="max-w-4xl w-full mx-auto p-2">
             {isChatClosed ? (
-              <div className="p-4 bg-[var(--bg-surface)] border border-amber-500/30 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
+              <div className="p-4 bg-[var(--bg-surface)] border border-amber-500/30 rounded-lg flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
                 <div className="flex items-center gap-2.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse" />
                   <div>
@@ -374,9 +374,9 @@ export default function ChatWindow({ userId: propUserId }: ChatWindowProps) {
                 </div>
                 <button
                   onClick={handleReopenCustomerChat}
-                  className="px-4 py-2.5 text-xs font-bold rounded-xl gradient-btn shadow-md hover:scale-105 transition-all flex items-center gap-1.5"
+                  className="px-4 py-2.5 text-xs font-bold rounded-md gradient-btn shadow-md hover:scale-105 transition-all flex items-center gap-1.5"
                 >
-                  <span>🔓 Reopen Chat & Resume</span>
+                  <span>Reopen Chat & Resume</span>
                 </button>
               </div>
             ) : (
@@ -388,9 +388,9 @@ export default function ChatWindow({ userId: propUserId }: ChatWindowProps) {
         {/* Sidebar Multi-Agent Telemetry Panel (Restricted to Staff Only) */}
         {isStaff && (
           <aside className="w-80 border-l border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 hidden lg:flex flex-col gap-5 overflow-y-auto">
-            <div className="theme-card p-4 rounded-2xl border border-[var(--border-default)]">
+            <div className="theme-card p-4 rounded-lg border border-[var(--border-default)]">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
+                <div className="w-10 h-10 rounded-full bg-[var(--accent-primary)] flex items-center justify-center text-[#fffaf3] font-semibold text-sm shadow-md">
                   {user ? user.name.slice(0, 2).toUpperCase() : "ST"}
                 </div>
                 <div>
@@ -403,11 +403,11 @@ export default function ChatWindow({ userId: propUserId }: ChatWindowProps) {
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--border-subtle)] text-center text-xs">
-                <div className="bg-[var(--bg-base)] p-2 rounded-xl border border-[var(--border-subtle)]">
+                <div className="bg-[var(--bg-base)] p-2 rounded-md border border-[var(--border-subtle)]">
                   <span className="text-[10px] text-[var(--text-muted)] block">Role</span>
                   <span className="font-bold text-amber-500">{user?.role || "Staff"}</span>
                 </div>
-                <div className="bg-[var(--bg-base)] p-2 rounded-xl border border-[var(--border-subtle)]">
+                <div className="bg-[var(--bg-base)] p-2 rounded-md border border-[var(--border-subtle)]">
                   <span className="text-[10px] text-[var(--text-muted)] block">Telemetry</span>
                   <span className="font-bold text-emerald-500">Active</span>
                 </div>
@@ -419,7 +419,7 @@ export default function ChatWindow({ userId: propUserId }: ChatWindowProps) {
               <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 Multi-Agent Engine State
               </h4>
-              <div className="theme-card p-4 rounded-2xl space-y-2.5 text-xs border border-[var(--border-default)]">
+              <div className="theme-card p-4 rounded-lg space-y-2.5 text-xs border border-[var(--border-default)]">
                 <div className="flex items-center justify-between text-[var(--text-secondary)]">
                   <span>Active Agent</span>
                   <span className="font-bold text-indigo-400">{lastMeta.agent || "Support Concierge"}</span>

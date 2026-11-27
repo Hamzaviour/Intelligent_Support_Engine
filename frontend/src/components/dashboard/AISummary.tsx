@@ -38,11 +38,11 @@ export function AISummary({
   const confidenceColor = confidence >= 80 ? "text-emerald-500" : confidence >= 60 ? "text-amber-500" : "text-rose-500"
 
   return (
-    <div className="theme-card rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-sm font-sans">
+    <div className="theme-card rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-sm font-sans">
       {/* Header */}
       <div className="p-4 border-b border-[var(--border-subtle)] flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 bg-purple-500/10 border border-purple-500/20 rounded-xl flex items-center justify-center">
+          <div className="w-8 h-8 bg-purple-500/10 border border-purple-500/20 rounded-md flex items-center justify-center">
             <Brain className="w-4 h-4 text-purple-500" />
           </div>
           <div>

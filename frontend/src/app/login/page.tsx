@@ -1,10 +1,22 @@
 "use client"
 
 import React, { useState } from "react"
-import { motion } from "framer-motion"
-import { useAuth, isStaffUser } from "@/lib/AuthContext"
-import { useRouter } from "next/navigation"
+import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { ArrowLeft, ArrowRight, Crown, Headset, ShieldCheck, Loader2, LogOut } from "lucide-react"
+import { useAuth, isStaffUser } from "@/lib/AuthContext"
+import { Logo, LogoMark } from "@/components/brand/Logo"
+import { AGENTS } from "@/lib/agents"
+
+const PRESETS = [
+  { name: "Alex Morgan", email: "alex.morgan@example.com", role: "VIP Gold", label: "Customer", note: "VIP Gold tier", icon: Crown },
+  { name: "Sarah Connor", email: "sarah.support@company.com", role: "Support Agent", label: "Support agent", note: "Works the queue", icon: Headset },
+  { name: "David Tech", email: "david.admin@company.com", role: "System Admin", label: "Admin", note: "Tunes the engine", icon: ShieldCheck },
+]
+
+const field =
+  "w-full h-11 px-3.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-card)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-disabled)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[rgb(var(--accent-rgb)/0.18)] transition-colors"
 
 export default function LoginPage() {
   const { login, user, logout } = useAuth()
@@ -13,268 +25,176 @@ export default function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [name, setName] = useState("")
-  const [loading, setLoading] = useState(false)
-  const [message, setMessage] = useState("")
+  const [loading, setLoading] = useState<string | null>(null)
+  const [error, setError] = useState("")
+
+  const finish = (u: { email: string; name: string; role: string }) => {
+    const staff = isStaffUser({ user_id: "", email: u.email, name: u.name, role: u.role, tier: u.role })
+    router.push(staff ? "/dashboard" : "/chat")
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setLoading(true)
-    setMessage("")
-
-    const success = await login({
-      email: email || "alex.morgan@example.com",
-      password: password || "password123",
-      name: tab === "signup" ? name : undefined,
-      role: "VIP Gold",
-    })
-
-    setLoading(false)
-    if (success) {
-      setMessage("Authenticated successfully! Redirecting...")
-      setTimeout(() => {
-        router.push("/")
-      }, 600)
-    } else {
-      setMessage("Login failed. Please try again.")
-    }
+    setLoading("form")
+    setError("")
+    const creds = { email, password, name: tab === "signup" ? name : undefined, role: "VIP Gold" }
+    const ok = await login(creds)
+    setLoading(null)
+    if (ok) finish({ email, name: name || email, role: "VIP Gold" })
+    else setError("That didn't work. Check the email and password and try again.")
   }
 
-  const handleQuickPreset = async (preset: { name: string; email: string; role: string }) => {
-    setLoading(true)
-    setEmail(preset.email)
-    const success = await login({
-      email: preset.email,
-      name: preset.name,
-      role: preset.role,
-    })
-    setLoading(false)
-    if (success) {
-      const isStaff = isStaffUser({ user_id: "", email: preset.email, name: preset.name, role: preset.role, tier: preset.role })
-      router.push(isStaff ? "/dashboard" : "/")
-    }
+  const handlePreset = async (p: (typeof PRESETS)[number]) => {
+    setLoading(p.email)
+    setError("")
+    const ok = await login({ email: p.email, name: p.name, role: p.role })
+    setLoading(null)
+    if (ok) finish(p)
+    else setError("Demo sign-in failed. Is the backend running?")
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] flex flex-col justify-between relative overflow-hidden font-sans">
-      {/* Background glow effects */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-indigo-500/20 via-purple-500/15 to-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="min-h-screen grid lg:grid-cols-[1.1fr_1fr] bg-[var(--bg-base)] text-[var(--text-primary)]">
+      {/* ───── Brand panel ───── */}
+      <aside className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-[#1b1813] text-[#f1ece0] p-12">
+        <div className="absolute -right-[300px] -bottom-[300px] opacity-[0.05] pointer-events-none" aria-hidden>
+          <LogoMark size={720} variant="line" />
+        </div>
+        <Link href="/" className="relative inline-flex items-center gap-2.5 w-fit">
+          <LogoMark size={32} />
+          <span className="font-display text-2xl tracking-[-0.03em]">ise</span>
+        </Link>
 
-      {/* Top Header */}
-      <header className="px-6 py-4 flex items-center justify-between z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/60 backdrop-blur-md">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl gradient-btn flex items-center justify-center shadow-lg">
-            <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-            </svg>
-          </div>
-          <div>
-            <h1 className="font-bold text-base tracking-tight text-[var(--text-primary)]">
-              Intelligent Support Engine
+        <div className="relative max-w-md">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#978e7b] mb-5">The desk, this morning</p>
+          <blockquote className="font-display text-[2.1rem] leading-[1.15] tracking-[-0.02em]">
+            &ldquo;Most tickets are closed before anyone on the team has finished their coffee. The hard ones arrive
+            with the homework already done.&rdquo;
+          </blockquote>
+          <p className="mt-5 text-sm text-[#978e7b]">How the desk is meant to feel</p>
+        </div>
+
+        <ul className="relative flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] text-[#978e7b]">
+          {AGENTS.map((a, i) => (
+            <li key={a.id} className="flex items-center gap-1.5">
+              <span className={i === 0 ? "text-[#e05a30]" : ""}>{String(i + 1).padStart(2, "0")}</span>
+              {a.name}
+            </li>
+          ))}
+        </ul>
+      </aside>
+
+      {/* ───── Form panel ───── */}
+      <main className="flex flex-col min-h-screen">
+        <div className="flex items-center justify-between px-6 sm:px-10 h-16">
+          <Link href="/" className="lg:hidden"><Logo size={28} descriptor={false} /></Link>
+          <Link href="/chat" className="ml-auto inline-flex items-center gap-1.5 text-[13px] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">
+            <ArrowLeft className="w-3.5 h-3.5" /> Back to support chat
+          </Link>
+        </div>
+
+        <div className="flex-1 flex items-center justify-center px-6 sm:px-10 pb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full max-w-[400px]"
+          >
+            <h1 className="font-display text-[2.2rem] tracking-[-0.03em] leading-tight">
+              {tab === "login" ? "Welcome back." : "Open an account."}
             </h1>
-            <p className="text-[11px] text-[var(--text-muted)]">Multi-Agent Concierge Authentication</p>
-          </div>
-        </Link>
-
-        <Link
-          href="/"
-          className="px-3.5 py-1.5 rounded-xl theme-card text-xs font-semibold hover:bg-[var(--bg-hover)] transition-colors border border-[var(--border-default)] flex items-center gap-1.5"
-        >
-          <span>← Back to Support Chat</span>
-        </Link>
-      </header>
-
-      {/* Main Login Card */}
-      <main className="flex-1 flex items-center justify-center p-6 z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 15, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full max-w-md theme-card rounded-3xl p-8 shadow-2xl relative border border-[var(--border-default)] bg-[var(--bg-surface)]/90 backdrop-blur-xl"
-        >
-          {/* Currently logged in alert */}
-          {user && (
-            <div className="mb-6 p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-xs flex items-center justify-between">
-              <div>
-                <span className="text-[10px] text-indigo-400 font-bold uppercase block">Currently Signed In</span>
-                <span className="font-bold text-[var(--text-primary)]">{user.name}</span> ({user.role})
-              </div>
-              <button
-                onClick={logout}
-                className="px-3 py-1 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 rounded-lg text-xs font-bold transition-colors"
-              >
-                Log Out
-              </button>
-            </div>
-          )}
-
-          {/* Title Header */}
-          <div className="text-center mb-6">
-            <div className="w-14 h-14 rounded-2xl gradient-btn flex items-center justify-center mx-auto mb-3 shadow-xl">
-              <svg className="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-              </svg>
-            </div>
-            <h2 className="text-2xl font-bold text-[var(--text-primary)]">
-              {tab === "login" ? "Welcome Back to Concierge" : "Create Support Account"}
-            </h2>
-            <p className="text-xs text-[var(--text-muted)] mt-1.5">
-              Access 10-Agent Multi-Agent Support, Ticket History & Order Concierge.
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">
+              {tab === "login" ? "Sign in to pick up your conversations, or step behind the desk." : "Your history and tickets follow you across sessions."}
             </p>
-          </div>
 
-          {/* Preset 1-Click Login Accounts */}
-          <div className="mb-6">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] block mb-2 text-center">
-              ⚡ 1-Click Quick Demo Login
-            </span>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={() => handleQuickPreset({ name: "Alex Morgan", email: "alex.morgan@example.com", role: "VIP Gold" })}
-                className="p-2.5 rounded-xl theme-card border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] hover:bg-[var(--bg-hover)] text-center transition-all group"
-              >
-                <div className="w-7 h-7 rounded-full bg-amber-500/10 text-amber-500 font-bold text-xs flex items-center justify-center mx-auto mb-1 group-hover:scale-110 transition-transform">
-                  👑
-                </div>
-                <span className="text-[11px] font-bold block text-[var(--text-primary)]">VIP Customer</span>
-                <span className="text-[9px] text-[var(--text-muted)]">Alex Morgan</span>
-              </button>
+            {user && (
+              <div className="mt-6 flex items-center justify-between gap-3 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[13px]">
+                <span className="text-[var(--text-secondary)] truncate">
+                  Signed in as <span className="text-[var(--text-primary)] font-medium">{user.name}</span>
+                </span>
+                <button onClick={logout} className="inline-flex items-center gap-1 text-[var(--text-muted)] hover:text-rose-500 transition-colors shrink-0">
+                  <LogOut className="w-3.5 h-3.5" /> Sign out
+                </button>
+              </div>
+            )}
 
-              <button
-                type="button"
-                onClick={() => handleQuickPreset({ name: "Sarah Connor", email: "sarah.support@company.com", role: "Support Agent" })}
-                className="p-2.5 rounded-xl theme-card border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] hover:bg-[var(--bg-hover)] text-center transition-all group"
-              >
-                <div className="w-7 h-7 rounded-full bg-indigo-500/10 text-indigo-500 font-bold text-xs flex items-center justify-center mx-auto mb-1 group-hover:scale-110 transition-transform">
-                  🎧
-                </div>
-                <span className="text-[11px] font-bold block text-[var(--text-primary)]">Support Agent</span>
-                <span className="text-[9px] text-[var(--text-muted)]">Sarah Connor</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleQuickPreset({ name: "David Tech", email: "david.admin@company.com", role: "System Admin" })}
-                className="p-2.5 rounded-xl theme-card border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] hover:bg-[var(--bg-hover)] text-center transition-all group"
-              >
-                <div className="w-7 h-7 rounded-full bg-purple-500/10 text-purple-500 font-bold text-xs flex items-center justify-center mx-auto mb-1 group-hover:scale-110 transition-transform">
-                  ⚙️
-                </div>
-                <span className="text-[11px] font-bold block text-[var(--text-primary)]">System Admin</span>
-                <span className="text-[9px] text-[var(--text-muted)]">David Admin</span>
-              </button>
+            {/* demo presets */}
+            <div className="mt-8">
+              <p className="eyebrow mb-2.5">Demo accounts · one click</p>
+              <div className="grid grid-cols-3 gap-2">
+                {PRESETS.map((p) => (
+                  <button
+                    key={p.email}
+                    type="button"
+                    disabled={!!loading}
+                    onClick={() => handlePreset(p)}
+                    className="group relative rounded-md border border-[var(--border-default)] bg-[var(--bg-card)] p-3 text-left hover:border-[var(--accent-primary)] disabled:opacity-60 transition-colors"
+                  >
+                    {loading === p.email ? (
+                      <Loader2 className="w-4 h-4 animate-spin text-[var(--accent-primary)]" />
+                    ) : (
+                      <p.icon className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors" />
+                    )}
+                    <span className="block mt-2 text-[13px] font-medium leading-tight">{p.label}</span>
+                    <span className="block mt-0.5 text-[11px] text-[var(--text-muted)] leading-snug">{p.note}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* Divider */}
-          <div className="relative flex items-center justify-center mb-5">
-            <div className="border-t border-[var(--border-subtle)] w-full" />
-            <span className="bg-[var(--bg-surface)] px-3 text-[10px] uppercase font-bold text-[var(--text-muted)] absolute">
-              or enter custom credentials
-            </span>
-          </div>
+            <div className="my-7 flex items-center gap-3">
+              <div className="h-px flex-1 bg-[var(--border-subtle)]" />
+              <span className="text-[11px] text-[var(--text-muted)]">or with email</span>
+              <div className="h-px flex-1 bg-[var(--border-subtle)]" />
+            </div>
 
-          {/* Tab Switcher */}
-          <div className="flex bg-[var(--bg-base)] p-1 rounded-xl mb-5 border border-[var(--border-subtle)]">
-            <button
-              onClick={() => setTab("login")}
-              className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all ${
-                tab === "login"
-                  ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-md"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              Sign In
-            </button>
-            <button
-              onClick={() => setTab("signup")}
-              className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all ${
-                tab === "signup"
-                  ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-md"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              Create Account
-            </button>
-          </div>
-
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {tab === "signup" && (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <AnimatePresence initial={false}>
+                {tab === "signup" && (
+                  <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}>
+                    <label htmlFor="name" className="block text-[13px] font-medium mb-1.5">Full name</label>
+                    <input id="name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Alex Morgan" required className={field} />
+                  </motion.div>
+                )}
+              </AnimatePresence>
               <div>
-                <label className="block text-[11px] font-semibold text-[var(--text-secondary)] mb-1">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  value={name}
-                  onChange={e => setName(e.target.value)}
-                  placeholder="e.g. Alex Morgan"
-                  required
-                  className="w-full px-4 py-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all"
-                />
+                <label htmlFor="email" className="block text-[13px] font-medium mb-1.5">Email</label>
+                <input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" required className={field} />
               </div>
-            )}
-
-            <div>
-              <label className="block text-[11px] font-semibold text-[var(--text-secondary)] mb-1">
-                Email Address
-              </label>
-              <input
-                type="email"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                placeholder="alex.morgan@example.com"
-                required
-                className="w-full px-4 py-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all"
-              />
-            </div>
-
-            <div>
-              <label className="block text-[11px] font-semibold text-[var(--text-secondary)] mb-1">
-                Password
-              </label>
-              <input
-                type="password"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                placeholder="••••••••••••"
-                required
-                className="w-full px-4 py-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all"
-              />
-            </div>
-
-            {message && (
-              <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold text-center">
-                {message}
+              <div>
+                <div className="flex items-baseline justify-between mb-1.5">
+                  <label htmlFor="password" className="text-[13px] font-medium">Password</label>
+                </div>
+                <input id="password" type="password" autoComplete={tab === "login" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 8 characters" required className={field} />
               </div>
-            )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 rounded-xl gradient-btn text-xs font-bold shadow-lg flex items-center justify-center gap-2 mt-2"
-            >
-              {loading ? (
-                <>
-                  <svg className="w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-                  </svg>
-                  <span>Authenticating...</span>
-                </>
-              ) : (
-                <span>{tab === "login" ? "Sign In & Open Chat" : "Create Account & Start"}</span>
+              {error && (
+                <p role="alert" className="text-[13px] text-rose-500">{error}</p>
               )}
-            </button>
-          </form>
-        </motion.div>
-      </main>
 
-      {/* Footer */}
-      <footer className="py-4 text-center text-[11px] text-[var(--text-muted)] border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/40 z-10">
-        Intelligent Support Engine Multi-Agent System &copy; 2026. All Rights Reserved.
-      </footer>
+              <button
+                type="submit"
+                disabled={!!loading}
+                className="gradient-btn w-full h-11 rounded-md text-sm font-medium inline-flex items-center justify-center gap-2 disabled:opacity-70"
+              >
+                {loading === "form" ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+                {tab === "login" ? "Sign in" : "Create account"}
+                {loading !== "form" && <ArrowRight className="w-4 h-4" />}
+              </button>
+            </form>
+
+            <p className="mt-6 text-center text-[13px] text-[var(--text-muted)]">
+              {tab === "login" ? "New here? " : "Already have an account? "}
+              <button
+                onClick={() => { setTab(tab === "login" ? "signup" : "login"); setError("") }}
+                className="text-[var(--accent-primary)] font-medium hover:underline underline-offset-4"
+              >
+                {tab === "login" ? "Create an account" : "Sign in instead"}
+              </button>
+            </p>
+          </motion.div>
+        </div>
+      </main>
     </div>
   )
 }

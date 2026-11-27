@@ -48,18 +48,18 @@ export function CreateTicketModal({ isOpen, onClose, onCreated }: CreateTicketMo
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs font-sans">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 font-sans">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full max-w-lg theme-card rounded-3xl p-6 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xl relative"
+          className="w-full max-w-lg theme-card rounded-lg p-6 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-lg relative"
         >
           {/* Modal Header */}
           <div className="flex items-center justify-between pb-4 border-b border-[var(--border-subtle)] mb-5">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl gradient-btn flex items-center justify-center text-white shadow-md">
+              <div className="w-10 h-10 rounded-lg gradient-btn flex items-center justify-center text-white shadow-md">
                 <Ticket className="w-5 h-5" />
               </div>
               <div>
@@ -69,7 +69,7 @@ export function CreateTicketModal({ isOpen, onClose, onCreated }: CreateTicketMo
             </div>
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors"
+              className="p-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -87,7 +87,7 @@ export function CreateTicketModal({ isOpen, onClose, onCreated }: CreateTicketMo
                 onChange={e => setSubject(e.target.value)}
                 placeholder="e.g. Cannot complete checkout / Refund request"
                 required
-                className="w-full px-4 py-2.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
+                className="w-full px-4 py-2.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
               />
             </div>
 
@@ -102,7 +102,7 @@ export function CreateTicketModal({ isOpen, onClose, onCreated }: CreateTicketMo
                   onChange={e => setCustomerName(e.target.value)}
                   placeholder="e.g. Alex Morgan"
                   required
-                  className="w-full px-3 py-2.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
+                  className="w-full px-3 py-2.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
                 />
               </div>
 
@@ -115,7 +115,7 @@ export function CreateTicketModal({ isOpen, onClose, onCreated }: CreateTicketMo
                   value={customerEmail}
                   onChange={e => setCustomerEmail(e.target.value)}
                   placeholder="alex.morgan@example.com"
-                  className="w-full px-3 py-2.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
+                  className="w-full px-3 py-2.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
                 />
               </div>
             </div>
@@ -128,7 +128,7 @@ export function CreateTicketModal({ isOpen, onClose, onCreated }: CreateTicketMo
                 <select
                   value={category}
                   onChange={e => setCategory(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
+                  className="w-full px-3 py-2.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
                 >
                   <option value="Refund">Refund Request</option>
                   <option value="Technical">Technical Issue</option>
@@ -145,7 +145,7 @@ export function CreateTicketModal({ isOpen, onClose, onCreated }: CreateTicketMo
                 <select
                   value={priority}
                   onChange={e => setPriority(e.target.value as TicketType["priority"])}
-                  className="w-full px-3 py-2.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
+                  className="w-full px-3 py-2.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
                 >
                   <option value="low">Low Priority</option>
                   <option value="medium">Medium Priority</option>
@@ -164,7 +164,7 @@ export function CreateTicketModal({ isOpen, onClose, onCreated }: CreateTicketMo
                 onChange={e => setDescription(e.target.value)}
                 placeholder="Describe the issue reported by the customer..."
                 rows={3}
-                className="w-full px-3 py-2.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs resize-none"
+                className="w-full px-3 py-2.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs resize-none"
               />
             </div>
 
@@ -172,14 +172,14 @@ export function CreateTicketModal({ isOpen, onClose, onCreated }: CreateTicketMo
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2.5 rounded-xl theme-card text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors border border-[var(--border-subtle)]"
+                className="px-4 py-2.5 rounded-md theme-card text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors border border-[var(--border-subtle)]"
               >
                 Cancel
               </button>
 
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl gradient-btn text-xs font-bold shadow-md flex items-center gap-1.5"
+                className="px-5 py-2.5 rounded-md gradient-btn text-xs font-bold shadow-md flex items-center gap-1.5"
               >
                 <Plus className="w-4 h-4" />
                 <span>Create & Log Ticket</span>

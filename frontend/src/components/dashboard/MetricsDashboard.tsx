@@ -48,11 +48,11 @@ function MetricCard({ title, value, change, changeType = "neutral", icon, iconCo
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="theme-card rounded-2xl p-4 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm font-sans"
+      className="theme-card rounded-lg p-4 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm font-sans"
     >
       <div className="flex items-center justify-between mb-3">
         <span className="text-xs font-semibold text-[var(--text-muted)]">{title}</span>
-        <div className={`w-8 h-8 bg-[var(--bg-elevated)] rounded-xl flex items-center justify-center ${iconColor}`}>
+        <div className={`w-8 h-8 bg-[var(--bg-elevated)] rounded-md flex items-center justify-center ${iconColor}`}>
           {icon}
         </div>
       </div>
@@ -73,9 +73,9 @@ function MetricCard({ title, value, change, changeType = "neutral", icon, iconCo
 
 
 const sentimentData = [
-  { name: "Positive", value: 45, color: "#10b981" },
-  { name: "Neutral", value: 35, color: "#6366f1" },
-  { name: "Negative", value: 20, color: "#f43f5e" },
+  { name: "Positive", value: 45, color: "var(--ok)" },
+  { name: "Neutral", value: 35, color: "var(--info)" },
+  { name: "Negative", value: 20, color: "var(--bad)" },
 ]
 
 const intentData = [
@@ -118,7 +118,7 @@ export function MetricsDashboard() {
           <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">System Analytics & CSAT</h1>
           <p className="text-xs text-[var(--text-muted)] mt-0.5">Performance telemetry across 10 autonomous agents</p>
         </div>
-        <div className="flex gap-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-1 shadow-xs">
+        <div className="flex gap-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-md p-1 shadow-xs">
           {(["24h", "7d", "30d", "90d"] as const).map((range) => (
             <button
               key={range}
@@ -186,7 +186,7 @@ export function MetricsDashboard() {
       {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Conversations Trend */}
-        <div className="theme-card rounded-2xl p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
+        <div className="theme-card rounded-lg p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
           <h3 className="text-xs font-bold text-[var(--text-primary)] mb-4 uppercase tracking-wider">Conversations Trend</h3>
           <ResponsiveContainer width="100%" height={240}>
             <LineChart data={conversationData}>
@@ -198,14 +198,14 @@ export function MetricsDashboard() {
                 labelStyle={{ color: "var(--text-muted)", fontWeight: "bold" }}
               />
               <Legend />
-              <Line type="monotone" dataKey="conversations" stroke="#6366f1" strokeWidth={2.5} name="Total" />
-              <Line type="monotone" dataKey="resolved" stroke="#10b981" strokeWidth={2.5} name="Resolved" />
+              <Line type="monotone" dataKey="conversations" stroke="var(--accent-primary)" strokeWidth={2.5} name="Total" />
+              <Line type="monotone" dataKey="resolved" stroke="var(--ok)" strokeWidth={2.5} name="Resolved" />
             </LineChart>
           </ResponsiveContainer>
         </div>
 
         {/* Sentiment Distribution */}
-        <div className="theme-card rounded-2xl p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
+        <div className="theme-card rounded-lg p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
           <h3 className="text-xs font-bold text-[var(--text-primary)] mb-4 uppercase tracking-wider">Sentiment Distribution</h3>
           <ResponsiveContainer width="100%" height={240}>
             <PieChart>
@@ -232,7 +232,7 @@ export function MetricsDashboard() {
         </div>
 
         {/* Intent Breakdown */}
-        <div className="theme-card rounded-2xl p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
+        <div className="theme-card rounded-lg p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
           <h3 className="text-xs font-bold text-[var(--text-primary)] mb-4 uppercase tracking-wider">Intent Classification Breakdown</h3>
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={intentData}>
@@ -243,13 +243,13 @@ export function MetricsDashboard() {
                 contentStyle={{ backgroundColor: "var(--bg-card)", border: "1px solid var(--border-default)", borderRadius: "12px", color: "var(--text-primary)", fontSize: "12px" }}
                 labelStyle={{ color: "var(--text-muted)" }}
               />
-              <Bar dataKey="value" fill="#8b5cf6" radius={[6, 6, 0, 0]} name="Inquiries" />
+              <Bar dataKey="value" fill="var(--accent-primary)" radius={[6, 6, 0, 0]} name="Inquiries" />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         {/* Top Support Staff */}
-        <div className="theme-card rounded-2xl p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
+        <div className="theme-card rounded-lg p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
           <h3 className="text-xs font-bold text-[var(--text-primary)] mb-4 uppercase tracking-wider">Top Agent Performance</h3>
           <div className="space-y-3">
             {[
@@ -263,7 +263,7 @@ export function MetricsDashboard() {
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.08 }}
-                className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[var(--bg-hover)] transition-colors border border-[var(--border-subtle)] bg-[var(--bg-base)]/40"
+                className="flex items-center gap-3 p-2.5 rounded-md hover:bg-[var(--bg-hover)] transition-colors border border-[var(--border-subtle)] bg-[var(--bg-base)]/40"
               >
                 <span className="text-xs font-bold text-[var(--text-muted)] w-4 text-center">{i + 1}</span>
                 <div className="w-8 h-8 rounded-full gradient-btn flex items-center justify-center text-xs font-bold text-white shadow-xs">

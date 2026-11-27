@@ -33,7 +33,7 @@ const AGENTS: AgentMetric[] = [
     csatScore: 4.9,
     avgFrt: "1.2 min",
     status: "Online",
-    badge: "🥇 Top Specialist",
+    badge: "Top Specialist",
   },
   {
     id: "AGT-02",
@@ -44,7 +44,7 @@ const AGENTS: AgentMetric[] = [
     csatScore: 4.8,
     avgFrt: "< 0.5 sec",
     status: "Online",
-    badge: "⚡ AI Leader",
+    badge: "AI Leader",
   },
   {
     id: "AGT-03",
@@ -55,7 +55,7 @@ const AGENTS: AgentMetric[] = [
     csatScore: 4.8,
     avgFrt: "1.4 min",
     status: "In Ticket",
-    badge: "🛠️ Escalation Lead",
+    badge: "Escalation Lead",
   },
   {
     id: "AGT-04",
@@ -66,7 +66,7 @@ const AGENTS: AgentMetric[] = [
     csatScore: 4.7,
     avgFrt: "< 0.2 sec",
     status: "Online",
-    badge: "💳 Refund Express",
+    badge: "Refund Express",
   },
 ]
 
@@ -89,7 +89,7 @@ export function TeamPerformanceView() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.08 }}
-            className="theme-card rounded-2xl p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm space-y-4"
+            className="theme-card rounded-lg p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm space-y-4"
           >
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-full gradient-btn flex items-center justify-center text-white font-bold text-base shadow-md">
@@ -107,17 +107,17 @@ export function TeamPerformanceView() {
             </div>
 
             <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[var(--border-subtle)] text-center text-xs">
-              <div className="bg-[var(--bg-base)] p-2.5 rounded-xl border border-[var(--border-subtle)]">
+              <div className="bg-[var(--bg-base)] p-2.5 rounded-md border border-[var(--border-subtle)]">
                 <span className="text-[10px] text-[var(--text-muted)] block">Resolved</span>
                 <span className="font-bold text-emerald-500">{agent.resolvedCount} tickets</span>
               </div>
 
-              <div className="bg-[var(--bg-base)] p-2.5 rounded-xl border border-[var(--border-subtle)]">
+              <div className="bg-[var(--bg-base)] p-2.5 rounded-md border border-[var(--border-subtle)]">
                 <span className="text-[10px] text-[var(--text-muted)] block">Avg FRT</span>
                 <span className="font-bold text-indigo-400">{agent.avgFrt}</span>
               </div>
 
-              <div className="bg-[var(--bg-base)] p-2.5 rounded-xl border border-[var(--border-subtle)]">
+              <div className="bg-[var(--bg-base)] p-2.5 rounded-md border border-[var(--border-subtle)]">
                 <span className="text-[10px] text-[var(--text-muted)] block">CSAT Rating</span>
                 <span className="font-bold text-amber-400 flex items-center justify-center gap-0.5">
                   <Star className="w-3.5 h-3.5 fill-amber-400" />

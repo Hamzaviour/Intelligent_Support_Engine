@@ -152,7 +152,7 @@ export function TicketList({ tickets: propTickets, onSelect }: TicketListProps) 
         </div>
         <button
           onClick={() => setIsCreateModalOpen(true)}
-          className="flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl gradient-btn shadow-md hover:scale-105 transition-all cursor-pointer"
+          className="flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-md gradient-btn shadow-md hover:scale-105 transition-all cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>New Ticket</span>
@@ -168,13 +168,13 @@ export function TicketList({ tickets: propTickets, onSelect }: TicketListProps) 
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search tickets by subject, ID, or customer..."
-            className="w-full bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl pl-10 pr-4 py-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
+            className="w-full bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-md pl-10 pr-4 py-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl px-3 py-2.5 text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
+          className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-md px-3 py-2.5 text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
         >
           <option value="all">All Statuses</option>
           <option value="open">Open</option>
@@ -185,7 +185,7 @@ export function TicketList({ tickets: propTickets, onSelect }: TicketListProps) 
         <select
           value={priorityFilter}
           onChange={(e) => setPriorityFilter(e.target.value)}
-          className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl px-3 py-2.5 text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
+          className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-md px-3 py-2.5 text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
         >
           <option value="all">All Priorities</option>
           <option value="urgent">Urgent</option>
@@ -196,7 +196,7 @@ export function TicketList({ tickets: propTickets, onSelect }: TicketListProps) 
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as "newest" | "priority")}
-          className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl px-3 py-2.5 text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
+          className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-md px-3 py-2.5 text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
         >
           <option value="newest">Newest First</option>
           <option value="priority">Highest Priority</option>
@@ -208,32 +208,32 @@ export function TicketList({ tickets: propTickets, onSelect }: TicketListProps) 
         <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] mr-1">Agent Presets:</span>
         <button
           onClick={() => { setStatusFilter("all"); setPriorityFilter("all"); setSearch("") }}
-          className="px-3 py-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] font-semibold transition-colors"
+          className="px-3 py-1 rounded-md bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] font-semibold transition-colors"
         >
           All Tickets
         </button>
         <button
           onClick={() => { setPriorityFilter("urgent"); setStatusFilter("all") }}
-          className="px-3 py-1 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-500 font-bold hover:bg-rose-500/20 transition-colors flex items-center gap-1"
+          className="px-3 py-1 rounded-md bg-rose-500/10 border border-rose-500/20 text-rose-500 font-bold hover:bg-rose-500/20 transition-colors flex items-center gap-1"
         >
-          <span>🚨 Urgent Queue</span>
+          <span>Urgent Queue</span>
         </button>
         <button
           onClick={() => { setSearch("refund") }}
-          className="px-3 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 font-bold hover:bg-emerald-500/20 transition-colors flex items-center gap-1"
+          className="px-3 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 font-bold hover:bg-emerald-500/20 transition-colors flex items-center gap-1"
         >
-          <span>💳 Refund Requests</span>
+          <span>Refund Requests</span>
         </button>
         <button
           onClick={() => { setStatusFilter("open") }}
-          className="px-3 py-1 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-500 font-bold hover:bg-amber-500/20 transition-colors flex items-center gap-1"
+          className="px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-500 font-bold hover:bg-amber-500/20 transition-colors flex items-center gap-1"
         >
-          <span>⚠️ Unresolved Open</span>
+          <span>Unresolved Open</span>
         </button>
       </div>
 
       {/* Tickets Container */}
-      <div className="theme-card rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-sm">
+      <div className="theme-card rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-sm">
         <div className="divide-y divide-[var(--border-subtle)]">
           <AnimatePresence>
             {filteredTickets.map((ticket, index) => {
@@ -298,7 +298,7 @@ export function TicketList({ tickets: propTickets, onSelect }: TicketListProps) 
                           className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-500 border border-indigo-500/30 transition-all flex items-center gap-1 hover:scale-105 shadow-xs"
                           title="Reopen Ticket & Move to Open Queue"
                         >
-                          <span>🔓 Reopen</span>
+                          <span>Reopen</span>
                         </button>
                       )}
                     </div>

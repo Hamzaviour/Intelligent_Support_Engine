@@ -62,7 +62,7 @@ export function SettingsView() {
     setNewAgentName("")
     setNewAgentEmail("")
 
-    setSavedMessage(`✅ Credentials created for Agent: ${newCred.name} (${newCred.email})`)
+    setSavedMessage(`Credentials created for Agent: ${newCred.name} (${newCred.email})`)
     setTimeout(() => setSavedMessage(null), 3000)
   }
 
@@ -109,7 +109,7 @@ export function SettingsView() {
             initial={{ opacity: 0, y: -20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            className="fixed top-6 right-6 z-50 px-4 py-3 rounded-2xl bg-emerald-500 text-white text-xs font-bold shadow-2xl flex items-center gap-2"
+            className="fixed top-6 right-6 z-50 px-4 py-3 rounded-lg bg-emerald-500 text-white text-xs font-bold shadow-lg flex items-center gap-2"
           >
             <Check className="w-4 h-4" />
             <span>{savedMessage}</span>
@@ -125,7 +125,7 @@ export function SettingsView() {
         </div>
         <button
           onClick={handleSave}
-          className="flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl gradient-btn shadow-md hover:scale-105 transition-all"
+          className="flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-md gradient-btn shadow-md hover:scale-105 transition-all"
         >
           <Save className="w-4 h-4" />
           <span>Save Changes</span>
@@ -137,9 +137,9 @@ export function SettingsView() {
         {/* Left 2 Cols: Agent & LLM Configuration */}
         <div className="lg:col-span-2 space-y-6">
           {/* Agent Orchestra Toggles */}
-          <div className="theme-card rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 shadow-sm">
+          <div className="theme-card rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 shadow-sm">
             <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-[var(--border-subtle)]">
-              <div className="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-md bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
                 <Bot className="w-4 h-4" />
               </div>
               <div>
@@ -163,7 +163,7 @@ export function SettingsView() {
                 <div
                   key={agent.key}
                   onClick={() => toggleAgent(agent.key as keyof typeof agentToggles)}
-                  className="flex items-center justify-between p-3 rounded-xl bg-[var(--bg-base)] border border-[var(--border-subtle)] hover:border-[var(--accent-primary)]/40 transition-all cursor-pointer"
+                  className="flex items-center justify-between p-3 rounded-md bg-[var(--bg-base)] border border-[var(--border-subtle)] hover:border-[var(--accent-primary)]/40 transition-all cursor-pointer"
                 >
                   <div>
                     <span className="text-xs font-bold text-[var(--text-primary)] block">{agent.name}</span>
@@ -188,9 +188,9 @@ export function SettingsView() {
           </div>
 
           {/* LLM Model & Execution Parameters */}
-          <div className="theme-card rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 shadow-sm">
+          <div className="theme-card rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 shadow-sm">
             <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-[var(--border-subtle)]">
-              <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-md bg-purple-500/10 text-purple-500 flex items-center justify-center">
                 <Sliders className="w-4 h-4" />
               </div>
               <div>
@@ -207,7 +207,7 @@ export function SettingsView() {
                 <select
                   value={llmModel}
                   onChange={e => setLlmModel(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
+                  className="w-full px-3 py-2.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
                 >
                   <option value="llama3-70b-8192">Groq LLaMA 3 70B (High Accuracy — Recommended)</option>
                   <option value="llama3-8b-8192">Groq LLaMA 3 8B (Ultra Fast)</option>
@@ -243,7 +243,7 @@ export function SettingsView() {
                 <select
                   value={sentimentEscalateThreshold}
                   onChange={e => setSentimentEscalateThreshold(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
+                  className="w-full px-3 py-2.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
                 >
                   <option value="angry">Escalate on "Angry" sentiment only</option>
                   <option value="frustrated">Escalate on "Frustrated" or "Angry" sentiment</option>
@@ -257,9 +257,9 @@ export function SettingsView() {
         {/* Right Col: Theme, Palette & Role Info */}
         <div className="space-y-6">
           {/* Appearance & Themes */}
-          <div className="theme-card rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 shadow-sm">
+          <div className="theme-card rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 shadow-sm">
             <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-[var(--border-subtle)]">
-              <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-md bg-amber-500/10 text-amber-500 flex items-center justify-center">
                 <Palette className="w-4 h-4" />
               </div>
               <div>
@@ -275,9 +275,9 @@ export function SettingsView() {
                 </label>
                 <button
                   onClick={toggleMode}
-                  className="w-full py-2.5 px-4 rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors flex items-center justify-between"
+                  className="w-full py-2.5 px-4 rounded-md border border-[var(--border-default)] bg-[var(--bg-base)] text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors flex items-center justify-between"
                 >
-                  <span>Active Mode: {mode === "dark" ? "Dark Mode 🌙" : "Bright / Light Mode ☀️"}</span>
+                  <span>Active mode: {mode === "dark" ? "Dark" : "Light"}</span>
                   <span className="text-[10px] text-indigo-500 underline">Switch</span>
                 </button>
               </div>
@@ -288,15 +288,15 @@ export function SettingsView() {
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   {[
-                    { id: "indigo" as ColorTheme, name: "Indigo", color: "#6366f1" },
-                    { id: "emerald" as ColorTheme, name: "Emerald", color: "#10b981" },
-                    { id: "sunset" as ColorTheme, name: "Sunset", color: "#f43f5e" },
-                    { id: "sapphire" as ColorTheme, name: "Sapphire", color: "#0284c7" },
+                    { id: "signal" as ColorTheme, name: "Signal", color: "#c63f15" },
+                    { id: "harbor" as ColorTheme, name: "Harbor", color: "#1d6b66" },
+                    { id: "ochre" as ColorTheme, name: "Ochre", color: "#8f6410" },
+                    { id: "ink" as ColorTheme, name: "Ink", color: "#2c4a7a" },
                   ].map(t => (
                     <button
                       key={t.id}
                       onClick={() => setTheme(t.id)}
-                      className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all border ${
+                      className={`flex items-center gap-2 px-3 py-2 rounded-md text-xs font-semibold transition-all border ${
                         theme === t.id
                           ? "bg-[var(--bg-hover)] text-[var(--text-primary)] font-bold border-[var(--accent-primary)] shadow-xs"
                           : "border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
@@ -312,7 +312,7 @@ export function SettingsView() {
           </div>
 
           {/* Security & Access Info */}
-          <div className="theme-card rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 shadow-sm">
+          <div className="theme-card rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 shadow-sm">
             <div className="flex items-center gap-2.5 mb-3">
               <Shield className="w-5 h-5 text-indigo-500" />
               <h3 className="text-xs font-bold text-[var(--text-primary)]">Role Authorization Status</h3>
@@ -324,10 +324,10 @@ export function SettingsView() {
 
           {/* Support Agent Credential Generator (Admin Only) */}
           {isAdmin && (
-            <div className="theme-card rounded-2xl bg-[var(--bg-surface)] border border-purple-500/30 p-6 shadow-sm space-y-4">
+            <div className="theme-card rounded-lg bg-[var(--bg-surface)] border border-purple-500/30 p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-[var(--border-subtle)]">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-md bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold">
                     <UserPlus className="w-4 h-4" />
                   </div>
                   <div>
@@ -346,7 +346,7 @@ export function SettingsView() {
                     placeholder="e.g. Sarah Connor"
                     value={newAgentName}
                     onChange={e => setNewAgentName(e.target.value)}
-                    className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-xl px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:outline-none"
+                    className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-md px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:outline-none"
                   />
                 </div>
 
@@ -358,7 +358,7 @@ export function SettingsView() {
                     placeholder="e.g. sarah.support@company.com"
                     value={newAgentEmail}
                     onChange={e => setNewAgentEmail(e.target.value)}
-                    className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-xl px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:outline-none"
+                    className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-md px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:outline-none"
                   />
                 </div>
 
@@ -367,7 +367,7 @@ export function SettingsView() {
                   <select
                     value={newAgentRole}
                     onChange={e => setNewAgentRole(e.target.value)}
-                    className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-xl px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:outline-none"
+                    className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-md px-3 py-2 text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:outline-none"
                   >
                     <option value="Support Agent">Support Agent</option>
                     <option value="Support Lead">Support Lead</option>
@@ -377,9 +377,9 @@ export function SettingsView() {
 
                 <button
                   type="submit"
-                  className="w-full py-2.5 rounded-xl gradient-btn text-white font-bold shadow-md hover:scale-[1.02] transition-transform"
+                  className="w-full py-2.5 rounded-md gradient-btn text-white font-bold shadow-md hover:scale-[1.02] transition-transform"
                 >
-                  ⚡ Generate Agent Credentials
+                  Generate Agent Credentials
                 </button>
               </form>
 
@@ -388,7 +388,7 @@ export function SettingsView() {
                 <span className="text-[10px] uppercase font-bold tracking-wider text-[var(--text-muted)] block">Active Agent Credentials ({agentList.length})</span>
                 <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
                   {agentList.map(agent => (
-                    <div key={agent.id} className="p-2.5 rounded-xl bg-[var(--bg-base)] border border-[var(--border-subtle)] flex items-center justify-between text-xs">
+                    <div key={agent.id} className="p-2.5 rounded-md bg-[var(--bg-base)] border border-[var(--border-subtle)] flex items-center justify-between text-xs">
                       <div>
                         <p className="font-bold text-[var(--text-primary)]">{agent.name}</p>
                         <p className="text-[10px] text-[var(--text-muted)]">{agent.email} • <span className="text-purple-400 font-bold">{agent.role}</span></p>

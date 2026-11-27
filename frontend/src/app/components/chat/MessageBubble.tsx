@@ -2,6 +2,8 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
+import { LogoMark } from "@/components/brand/Logo"
+import { RichText } from "./RichText"
 
 interface MessageBubbleProps {
   message: {
@@ -34,15 +36,15 @@ export function MessageBubble({ message }: MessageBubbleProps) {
     if (!intent) return "Customer Support Specialist"
     switch (intent.toLowerCase()) {
       case "refund":
-        return "💳 Refund & Finance Desk"
+        return "Refund & Finance Desk"
       case "shipping":
-        return "📦 Logistics & Delivery Specialist"
+        return "Logistics & Delivery Specialist"
       case "technical":
-        return "🛠️ Technical Support Engineer"
+        return "Technical Support Engineer"
       case "complaint":
-        return "🤝 Customer Resolution Concierge"
+        return "Customer Resolution Concierge"
       default:
-        return "💬 Customer Care Specialist"
+        return "Customer Care Specialist"
     }
   }
 
@@ -56,19 +58,11 @@ export function MessageBubble({ message }: MessageBubbleProps) {
       {/* Avatar */}
       <div className="flex-shrink-0 mt-0.5">
         {isUser ? (
-          <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-xs shadow-md ring-2 ring-indigo-500/20">
+          <div className="w-8 h-8 rounded-full border border-[var(--border-default)] bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-secondary)] font-mono text-[10px]">
             YOU
           </div>
         ) : (
-          <div className="relative">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-emerald-500 via-teal-600 to-cyan-600 flex items-center justify-center text-white shadow-md ring-2 ring-emerald-500/20">
-              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
-              </svg>
-            </div>
-            {/* Active online pulse dot */}
-            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-[var(--bg-base)] rounded-full" />
-          </div>
+          <LogoMark size={32} title="ISE" />
         )}
       </div>
 
@@ -80,7 +74,7 @@ export function MessageBubble({ message }: MessageBubbleProps) {
             <span className="font-bold text-[var(--text-primary)]">
               {message.agent || "Support Concierge"}
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+            <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] text-[var(--text-muted)]">
               {getAgentBadge(message.intent)}
             </span>
           </div>
@@ -91,15 +85,15 @@ export function MessageBubble({ message }: MessageBubbleProps) {
           style={
             isUser
               ? {
-                  background: "linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)",
-                  color: "#ffffff",
+                  background: "var(--user-bubble)",
+                  color: "#fffaf3",
                 }
               : undefined
           }
-          className={`relative px-4.5 py-3.5 rounded-2xl text-sm leading-relaxed shadow-sm ${
+          className={`relative px-5 py-3.5 rounded-lg text-sm leading-relaxed shadow-sm ${
             isUser
-              ? "bg-indigo-600 text-white font-medium rounded-tr-xs shadow-indigo-500/20"
-              : "theme-card bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-tl-xs"
+              ? "font-medium rounded-tr-sm"
+              : "theme-card bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-tl-sm"
           }`}
         >
           {isEmpty ? (
@@ -116,8 +110,8 @@ export function MessageBubble({ message }: MessageBubbleProps) {
             </div>
           ) : (
             <>
-              <p className={`whitespace-pre-wrap break-words font-medium ${isUser ? "text-white font-semibold" : "text-[var(--text-primary)]"}`}>
-                {message.content}
+              <div className={`break-words ${isUser ? "whitespace-pre-wrap font-medium text-[#fffaf3]" : "text-[var(--text-primary)]"}`}>
+                {isUser ? message.content : <RichText text={message.content} />}
                 {message.isStreaming && (
                   <motion.span
                     animate={{ opacity: [1, 0, 1] }}
@@ -125,14 +119,14 @@ export function MessageBubble({ message }: MessageBubbleProps) {
                     className="inline-block ml-1 w-[2.5px] h-[1.1em] bg-[var(--accent-primary)] align-middle rounded-full"
                   />
                 )}
-              </p>
+              </div>
 
               {/* Bottom Metadata & Actions */}
               {!message.isStreaming && (
                 <div
                   className={`flex items-center justify-between gap-3 mt-2.5 pt-2 border-t text-[11px] ${
                     isUser
-                      ? "border-white/20 text-white/90 font-medium"
+                      ? "border-white/20 text-white/80"
                       : "border-[var(--border-subtle)] text-[var(--text-muted)]"
                   }`}
                 >
@@ -178,7 +172,7 @@ export function MessageBubble({ message }: MessageBubbleProps) {
                         title="Copy to clipboard"
                       >
                         {copied ? (
-                          <span className="text-emerald-500 font-bold text-[10px]">✓ Copied</span>
+                          <span className="text-emerald-500 font-bold text-[10px]">Copied</span>
                         ) : (
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />

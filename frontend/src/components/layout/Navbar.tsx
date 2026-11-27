@@ -5,6 +5,13 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useAuth, isStaffUser } from "@/lib/AuthContext"
 import { useTheme, ColorTheme } from "@/app/lib/ThemeContext"
+import { Logo } from "@/components/brand/Logo"
+import { Search, MessagesSquare, LayoutDashboard, Ticket, BookOpen, Users, Trophy, LineChart, type LucideIcon } from "lucide-react"
+
+const NAV_ICONS: Record<string, LucideIcon> = {
+  "/chat": MessagesSquare, "/dashboard": LayoutDashboard, "/tickets": Ticket, "/knowledge": BookOpen,
+  "/customers": Users, "/team": Trophy, "/metrics": LineChart,
+}
 
 interface NavbarProps {
   hideMiddleNav?: boolean
@@ -22,15 +29,15 @@ export function Navbar({ hideMiddleNav = false }: NavbarProps) {
   const isStaffRoute = pathname === "/dashboard" || pathname === "/tickets" || pathname === "/metrics"
 
   const navLinks = [
-    { href: "/", label: "Chat Console", icon: "💬" },
+    { href: "/chat", label: "Chat" },
     ...(isStaff
       ? [
-          { href: "/dashboard", label: "Dashboard", icon: "📊" },
-          { href: "/tickets", label: "Tickets Queue", icon: "🎫" },
-          { href: "/knowledge", label: "Knowledge Hub", icon: "📚" },
-          { href: "/customers", label: "Customer CRM", icon: "👥" },
-          { href: "/team", label: "Team & CSAT", icon: "🏆" },
-          { href: "/metrics", label: "Metrics", icon: "📈" },
+          { href: "/dashboard", label: "Dashboard" },
+          { href: "/tickets", label: "Tickets" },
+          { href: "/knowledge", label: "Knowledge" },
+          { href: "/customers", label: "Customers" },
+          { href: "/team", label: "Team" },
+          { href: "/metrics", label: "Metrics" },
         ]
       : []),
   ]
@@ -38,54 +45,40 @@ export function Navbar({ hideMiddleNav = false }: NavbarProps) {
   const showNav = !hideMiddleNav && !isStaffRoute
 
   const themes: { id: ColorTheme; name: string; color: string }[] = [
-    { id: "indigo", name: "Indigo Electric", color: "#6366f1" },
-    { id: "emerald", name: "Emerald Care", color: "#10b981" },
-    { id: "sunset", name: "Sunset Coral", color: "#f43f5e" },
-    { id: "sapphire", name: "Sapphire Corporate", color: "#0284c7" },
+    { id: "signal", name: "Signal", color: "#c63f15" },
+    { id: "harbor", name: "Harbor", color: "#1d6b66" },
+    { id: "ochre", name: "Ochre", color: "#8f6410" },
+    { id: "ink", name: "Ink", color: "#2c4a7a" },
   ]
 
   return (
-    <header className="flex items-center justify-between px-5 py-3 bg-[var(--bg-surface)] border-b border-[var(--border-subtle)] shadow-sm z-30 relative sticky top-0 backdrop-blur-md">
+    <header className="flex items-center justify-between px-5 py-3 bg-[var(--bg-surface)] border-b border-[var(--border-subtle)] shadow-sm z-30 relative sticky top-0">
       {/* Left: Brand logo & Live status */}
       <div className="flex items-center gap-4">
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl gradient-btn flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-            <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-            </svg>
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-sm tracking-tight text-[var(--text-primary)]">
-                Support Engine
-              </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
-                10-Agent System
-              </span>
-            </div>
-            <p className="text-[10px] text-[var(--text-muted)] flex items-center gap-1.5 mt-0.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Multi-Agent Engine Active</span>
-            </p>
-          </div>
+        <Link href="/" className="flex items-center gap-3" aria-label="ISE home">
+          <Logo size={30} descriptor={false} />
+          <span className="hidden 2xl:flex whitespace-nowrap items-center gap-1.5 pl-3 border-l border-[var(--border-subtle)] font-mono text-[10px] text-[var(--text-muted)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-ring" />
+            10 agents on shift
+          </span>
         </Link>
 
         {/* Navigation Tabs (Only rendered when sidebar is NOT active) */}
         {showNav && (
-          <nav className="hidden md:flex items-center gap-1.5 ml-4 pl-4 border-l border-[var(--border-subtle)]">
+          <nav className="hidden lg:flex items-center gap-0.5 ml-2 pl-3 border-l border-[var(--border-subtle)]">
             {navLinks.map(link => {
               const isActive = pathname === link.href
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                  className={`flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all ${
                     isActive
                       ? "bg-[var(--bg-hover)] text-[var(--text-primary)] shadow-xs font-bold border border-[var(--border-default)]"
                       : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)]/50"
                   }`}
                 >
-                  <span>{link.icon}</span>
+                  {(() => { const I = NAV_ICONS[link.href]; return I ? <I className="w-3.5 h-3.5" aria-hidden /> : null })()}
                   <span>{link.label}</span>
                 </Link>
               )
@@ -96,11 +89,22 @@ export function Navbar({ hideMiddleNav = false }: NavbarProps) {
 
       {/* Right Toolbar: Theme + Auth controls */}
       <div className="flex items-center gap-2.5">
+        {/* Command palette trigger */}
+        <button
+          onClick={() => window.dispatchEvent(new Event("ise:command"))}
+          className="hidden md:flex whitespace-nowrap items-center gap-2 h-9 pl-3 pr-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-base)] text-xs text-[var(--text-muted)] hover:border-[var(--border-strong)] transition-colors"
+          aria-label="Open command menu"
+        >
+          <Search className="w-3.5 h-3.5" aria-hidden />
+          <span className="hidden xl:inline mr-4">Jump to…</span>
+          <kbd className="ise-kbd whitespace-nowrap">Ctrl K</kbd>
+        </button>
+
         {/* Theme Color Selector */}
         <div className="relative">
           <button
             onClick={() => setShowThemePicker(!showThemePicker)}
-            className="p-2 rounded-xl theme-card hover:bg-[var(--bg-hover)] transition-colors text-[var(--text-secondary)] border border-[var(--border-default)]"
+            className="p-2 rounded-md theme-card hover:bg-[var(--bg-hover)] transition-colors text-[var(--text-secondary)] border border-[var(--border-default)]"
             title="Change Theme Palette"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -109,7 +113,7 @@ export function Navbar({ hideMiddleNav = false }: NavbarProps) {
           </button>
 
           {showThemePicker && (
-            <div className="absolute right-0 mt-2 w-48 p-2 rounded-2xl theme-card shadow-2xl z-50 flex flex-col gap-1 border border-[var(--border-default)] bg-[var(--bg-surface)]">
+            <div className="absolute right-0 mt-2 w-48 p-2 rounded-lg theme-card shadow-lg z-50 flex flex-col gap-1 border border-[var(--border-default)] bg-[var(--bg-surface)]">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] px-2 py-1">
                 Select Accent Palette
               </span>
@@ -120,7 +124,7 @@ export function Navbar({ hideMiddleNav = false }: NavbarProps) {
                     setTheme(t.id)
                     setShowThemePicker(false)
                   }}
-                  className={`flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
+                  className={`flex items-center gap-2.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
                     theme === t.id ? "bg-[var(--bg-hover)] text-[var(--text-primary)] font-bold" : "hover:bg-[var(--bg-hover)] text-[var(--text-secondary)]"
                   }`}
                 >
@@ -135,7 +139,7 @@ export function Navbar({ hideMiddleNav = false }: NavbarProps) {
         {/* Light / Dark Mode Switcher */}
         <button
           onClick={toggleMode}
-          className="p-2 rounded-xl theme-card hover:bg-[var(--bg-hover)] transition-colors text-[var(--text-secondary)] border border-[var(--border-default)]"
+          className="p-2 rounded-md theme-card hover:bg-[var(--bg-hover)] transition-colors text-[var(--text-secondary)] border border-[var(--border-default)]"
           title={`Switch to ${mode === "dark" ? "Bright (Light)" : "Dark"} Mode`}
         >
           {mode === "dark" ? (
@@ -154,19 +158,19 @@ export function Navbar({ hideMiddleNav = false }: NavbarProps) {
           <div className="relative">
             <button
               onClick={() => setShowUserDropdown(!showUserDropdown)}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl theme-card border border-[var(--border-default)] hover:bg-[var(--bg-hover)] transition-colors"
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md theme-card border border-[var(--border-default)] hover:bg-[var(--bg-hover)] transition-colors"
             >
-              <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 text-white font-bold text-xs flex items-center justify-center shadow-xs">
+              <div className="w-7 h-7 rounded-full bg-[var(--accent-primary)] text-[#fffaf3] font-semibold text-xs flex items-center justify-center shadow-xs">
                 {user.name.slice(0, 2).toUpperCase()}
               </div>
-              <span className="text-xs font-bold text-[var(--text-primary)] hidden sm:inline">{user.name}</span>
+              <span className="text-xs font-bold text-[var(--text-primary)] hidden xl:inline whitespace-nowrap">{user.name}</span>
               <svg className="w-3.5 h-3.5 text-[var(--text-muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </button>
 
             {showUserDropdown && (
-              <div className="absolute right-0 mt-2 w-56 p-2 rounded-2xl theme-card shadow-2xl z-50 flex flex-col gap-1 border border-[var(--border-default)] bg-[var(--bg-surface)]">
+              <div className="absolute right-0 mt-2 w-56 p-2 rounded-lg theme-card shadow-lg z-50 flex flex-col gap-1 border border-[var(--border-default)] bg-[var(--bg-surface)]">
                 <div className="px-3 py-2.5 border-b border-[var(--border-subtle)]">
                   <p className="text-xs font-bold text-[var(--text-primary)]">{user.name}</p>
                   <p className="text-[10px] text-[var(--text-muted)] truncate">{user.email}</p>
@@ -179,18 +183,18 @@ export function Navbar({ hideMiddleNav = false }: NavbarProps) {
                   <Link
                     href="/dashboard"
                     onClick={() => setShowUserDropdown(false)}
-                    className="flex items-center gap-2 px-3 py-2 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] rounded-xl font-medium transition-colors"
+                    className="flex items-center gap-2 px-3 py-2 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] rounded-md font-medium transition-colors"
                   >
-                    <span>📊 Staff Dashboard</span>
+                    <span>Staff Dashboard</span>
                   </Link>
                 )}
 
                 <Link
                   href="/login"
                   onClick={() => setShowUserDropdown(false)}
-                  className="flex items-center gap-2 px-3 py-2 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] rounded-xl font-medium transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] rounded-md font-medium transition-colors"
                 >
-                  <span>🔑 Switch / Login Account</span>
+                  <span>Switch / Login Account</span>
                 </Link>
 
                 {/* Explicit Logout Option */}
@@ -200,9 +204,9 @@ export function Navbar({ hideMiddleNav = false }: NavbarProps) {
                     setShowUserDropdown(false)
                     router.push("/login")
                   }}
-                  className="flex items-center justify-between w-full px-3 py-2 text-xs text-rose-500 hover:bg-rose-500/10 rounded-xl font-bold transition-colors mt-1 border-t border-[var(--border-subtle)] cursor-pointer"
+                  className="flex items-center justify-between w-full px-3 py-2 text-xs text-rose-500 hover:bg-rose-500/10 rounded-md font-bold transition-colors mt-1 border-t border-[var(--border-subtle)] cursor-pointer"
                 >
-                  <span>🚪 Log Out</span>
+                  <span>Log Out</span>
                   <span className="text-[10px] opacity-75">Sign Out</span>
                 </button>
               </div>
@@ -211,9 +215,9 @@ export function Navbar({ hideMiddleNav = false }: NavbarProps) {
         ) : (
           <Link
             href="/login"
-            className="px-4 py-2 text-xs font-bold rounded-xl gradient-btn shadow-md hover:scale-105 transition-transform flex items-center gap-1.5"
+            className="px-4 py-2 text-xs font-bold rounded-md gradient-btn shadow-md hover:scale-105 transition-transform flex items-center gap-1.5"
           >
-            <span>🔑 Sign In / Login</span>
+            <span>Sign in</span>
           </Link>
         )}
       </div>

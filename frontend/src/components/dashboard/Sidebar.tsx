@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
   MessageSquare,
@@ -27,6 +27,13 @@ interface SidebarProps {
 
 export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)")
+    const apply = () => { if (mq.matches) setCollapsed(true) }
+    apply()
+    mq.addEventListener("change", apply)
+    return () => mq.removeEventListener("change", apply)
+  }, [])
   const { user, logout } = useAuth()
   const router = useRouter()
   const isStaff = isStaffUser(user)
@@ -63,18 +70,11 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
     <motion.div
       animate={{ width: collapsed ? 64 : 256 }}
       transition={{ duration: 0.25, ease: "easeInOut" }}
-      className="fixed left-0 top-0 h-full bg-[var(--bg-surface)] border-r border-[var(--border-subtle)] z-40 flex flex-col shadow-md font-sans"
+      className="fixed left-0 top-[67px] h-[calc(100%-67px)] bg-[var(--bg-surface)] border-r border-[var(--border-subtle)] z-40 flex flex-col shadow-md font-sans"
     >
       {/* Logo */}
-      <div className="p-4 border-b border-[var(--border-subtle)] flex items-center justify-between">
-        {!collapsed && (
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl gradient-btn flex items-center justify-center shadow-md">
-              <MessageSquare className="w-4 h-4 text-white" />
-            </div>
-            <span className="text-sm font-bold text-[var(--text-primary)]">ISE Console</span>
-          </div>
-        )}
+      <div className="px-4 py-2.5 border-b border-[var(--border-subtle)] flex items-center justify-between">
+        <span className="eyebrow">{collapsed ? "" : "Desk"}</span>
         <button
           onClick={() => setCollapsed(!collapsed)}
           className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors rounded-lg hover:bg-[var(--bg-hover)]"
@@ -92,7 +92,7 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
             <button
               key={item.id}
               onClick={() => handleNavClick(item.id)}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 text-xs font-semibold ${
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-md transition-all duration-150 text-xs font-semibold ${
                 isActive
                   ? "bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] font-bold border border-[var(--accent-primary)]/20"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
@@ -139,7 +139,7 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
             className="p-1.5 text-rose-500 hover:bg-rose-500/10 rounded-lg transition-colors text-xs font-bold"
             title="Sign Out"
           >
-            🚪
+            Out
           </button>
         </div>
       )}

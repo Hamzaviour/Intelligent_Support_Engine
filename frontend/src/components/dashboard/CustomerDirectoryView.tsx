@@ -103,11 +103,11 @@ export function CustomerDirectoryView() {
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Search customers by name, email, or customer ID..."
-            className="w-full bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl pl-10 pr-4 py-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
+            className="w-full bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-md pl-10 pr-4 py-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all shadow-xs"
           />
         </div>
 
-        <div className="flex gap-1.5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1 rounded-xl shadow-xs">
+        <div className="flex gap-1.5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-1 rounded-md shadow-xs">
           {["all", "VIP Gold", "VIP Silver", "Standard Customer"].map(tier => (
             <button
               key={tier}
@@ -131,7 +131,7 @@ export function CustomerDirectoryView() {
             key={cust.id}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="theme-card rounded-2xl p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm space-y-4"
+            className="theme-card rounded-lg p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm space-y-4"
           >
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-full gradient-btn flex items-center justify-center text-white font-bold text-base shadow-md">
@@ -150,17 +150,17 @@ export function CustomerDirectoryView() {
             </div>
 
             <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[var(--border-subtle)] text-center text-xs">
-              <div className="bg-[var(--bg-base)] p-2.5 rounded-xl border border-[var(--border-subtle)]">
+              <div className="bg-[var(--bg-base)] p-2.5 rounded-md border border-[var(--border-subtle)]">
                 <span className="text-[10px] text-[var(--text-muted)] block">Orders</span>
                 <span className="font-bold text-[var(--text-primary)]">{cust.totalOrders} placed</span>
               </div>
 
-              <div className="bg-[var(--bg-base)] p-2.5 rounded-xl border border-[var(--border-subtle)]">
+              <div className="bg-[var(--bg-base)] p-2.5 rounded-md border border-[var(--border-subtle)]">
                 <span className="text-[10px] text-[var(--text-muted)] block">Lifetime Value</span>
                 <span className="font-bold text-emerald-500">${cust.lifetimeValue.toFixed(2)}</span>
               </div>
 
-              <div className="bg-[var(--bg-base)] p-2.5 rounded-xl border border-[var(--border-subtle)]">
+              <div className="bg-[var(--bg-base)] p-2.5 rounded-md border border-[var(--border-subtle)]">
                 <span className="text-[10px] text-[var(--text-muted)] block">Total Tickets</span>
                 <span className="font-bold text-indigo-400">{cust.totalTickets} logged</span>
               </div>

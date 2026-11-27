@@ -62,7 +62,7 @@ export default function DashboardPage() {
       <Navbar />
       <div className="flex-1 flex relative">
         <Sidebar currentPage={currentPage} onNavigate={setCurrentPage} />
-        <main className="ml-[256px] flex-1 p-6 overflow-y-auto">
+        <main className="ml-16 md:ml-[256px] flex-1 min-w-0 p-4 md:p-6 overflow-y-auto">
           {renderPage()}
         </main>
       </div>
