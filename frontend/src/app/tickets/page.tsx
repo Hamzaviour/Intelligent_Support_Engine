@@ -19,7 +19,7 @@ export default function TicketsPage() {
       <Navbar />
       <div className="flex-1 flex relative">
         <Sidebar currentPage={currentPage} onNavigate={setCurrentPage} />
-        <main className="ml-[256px] flex-1 p-6 overflow-y-auto">
+        <main className="ml-16 md:ml-[256px] flex-1 min-w-0 p-4 md:p-6 overflow-y-auto">
           {!isStaff ? (
             <AccessDenied title="Tickets Restricted: Staff Only" description="All-ticket management and support queues are reserved for Internal Support Leads, Engineers, and Support Agents. Customers may view personal resolution status in Chat Console." />
           ) : selectedConversation ? (

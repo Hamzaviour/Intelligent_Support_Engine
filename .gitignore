@@ -82,3 +82,7 @@ htmlcov/
 # Temporary files
 *.tmp
 *.temp
+
+# lib/ above targets Python build output; keep the frontend source libs tracked
+!frontend/src/lib/
+!frontend/src/app/lib/

@@ -38,7 +38,7 @@ export function ChatInput({ onSend, isLoading = false }: ChatInputProps) {
   return (
     <div className="px-4 py-3 bg-[var(--bg-base)] transition-colors border-t border-[var(--border-subtle)]">
       <div
-        className={`flex items-end gap-3 rounded-2xl border px-4 py-3 transition-all duration-200 theme-card ${
+        className={`flex items-end gap-3 rounded-lg border px-4 py-3 transition-all duration-200 theme-card ${
           isLoading
             ? "opacity-60 cursor-not-allowed"
             : "focus-within:border-[var(--accent-primary)] focus-within:ring-2 focus-within:ring-[var(--accent-primary)]/20"
@@ -62,7 +62,7 @@ export function ChatInput({ onSend, isLoading = false }: ChatInputProps) {
           onChange={e => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           onInput={handleInput}
-          placeholder={isLoading ? "Specialist is replying…" : "Type your question or request… (Press Enter to send)"}
+          placeholder={isLoading ? "Specialist is replying…" : "Describe what you need help with"}
           disabled={isLoading}
           rows={1}
           className="flex-1 bg-transparent resize-none text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none disabled:opacity-50 leading-relaxed font-normal"
@@ -76,7 +76,7 @@ export function ChatInput({ onSend, isLoading = false }: ChatInputProps) {
           disabled={!canSend}
           whileHover={canSend ? { scale: 1.06 } : {}}
           whileTap={canSend ? { scale: 0.94 } : {}}
-          className={`flex-shrink-0 w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200 ${
+          className={`flex-shrink-0 w-9 h-9 rounded-md flex items-center justify-center transition-all duration-200 ${
             canSend
               ? "gradient-btn cursor-pointer shadow-md"
               : "bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed"
@@ -97,7 +97,7 @@ export function ChatInput({ onSend, isLoading = false }: ChatInputProps) {
 
       {/* Footer hint */}
       <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] px-2 mt-2">
-        <span>🔒 Encrypted 256-bit support session</span>
+        <span>Encrypted 256-bit support session</span>
         <span>Average response time: &lt; 2 seconds</span>
       </div>
     </div>

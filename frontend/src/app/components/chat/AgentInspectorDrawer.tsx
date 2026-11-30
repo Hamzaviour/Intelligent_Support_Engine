@@ -40,27 +40,27 @@ export function AgentInspectorDrawer({ isOpen, onClose, lastMessageMeta }: Agent
   const activeAgents = lastMessageMeta?.agents_evaluated?.length ? lastMessageMeta.agents_evaluated : defaultAgents
 
   const agentIcons: Record<string, string> = {
-    "Memory Agent": "🧠",
-    "CRM Agent": "👤",
-    "Intent Agent": "🎯",
-    "Sentiment Agent": "😊",
-    "Knowledge Agent": "📚",
-    "Refund Agent": "💳",
-    "Ticket Agent": "🎫",
-    "Escalation Agent": "🚨",
-    "Conversation Agent": "💬",
-    "Analytics Agent": "📊",
+    "Memory Agent": "01",
+    "CRM Agent": "02",
+    "Intent Agent": "03",
+    "Sentiment Agent": "04",
+    "Knowledge Agent": "05",
+    "Refund Agent": "06",
+    "Ticket Agent": "07",
+    "Escalation Agent": "08",
+    "Conversation Agent": "09",
+    "Analytics Agent": "10",
   }
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs">
+      <div className="fixed inset-0 z-50 flex justify-end bg-black/50">
         <motion.div
           initial={{ x: "100%" }}
           animate={{ x: 0 }}
           exit={{ x: "100%" }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full max-w-md h-full bg-[var(--bg-surface)] border-l border-[var(--border-default)] p-6 flex flex-col shadow-2xl overflow-y-auto"
+          className="w-full max-w-md h-full bg-[var(--bg-surface)] border-l border-[var(--border-default)] p-6 flex flex-col shadow-lg overflow-y-auto"
         >
           {/* Header */}
           <div className="flex items-center justify-between pb-4 border-b border-[var(--border-subtle)]">
@@ -77,12 +77,12 @@ export function AgentInspectorDrawer({ isOpen, onClose, lastMessageMeta }: Agent
               onClick={onClose}
               className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-muted)] hover:text-[var(--text-primary)] text-xs font-bold transition-colors"
             >
-              ✕
+              ×
             </button>
           </div>
 
           {/* Active Turn Analytics Summary */}
-          <div className="my-4 theme-card p-4 rounded-2xl space-y-3 border-l-4 border-indigo-500 shadow-md">
+          <div className="my-4 theme-card p-4 rounded-lg space-y-3 border-l-4 border-indigo-500 shadow-md">
             <div className="flex items-center justify-between">
               <h3 className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 Latest Message Pipeline
@@ -93,11 +93,11 @@ export function AgentInspectorDrawer({ isOpen, onClose, lastMessageMeta }: Agent
             </div>
 
             <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="bg-[var(--bg-base)] p-2.5 rounded-xl border border-[var(--border-subtle)]">
+              <div className="bg-[var(--bg-base)] p-2.5 rounded-md border border-[var(--border-subtle)]">
                 <span className="text-[10px] text-[var(--text-muted)] block font-semibold">Assigned Agent</span>
                 <span className="font-bold text-indigo-400 block truncate">{lastMessageMeta?.agent || "Support Concierge"}</span>
               </div>
-              <div className="bg-[var(--bg-base)] p-2.5 rounded-xl border border-[var(--border-subtle)]">
+              <div className="bg-[var(--bg-base)] p-2.5 rounded-md border border-[var(--border-subtle)]">
                 <span className="text-[10px] text-[var(--text-muted)] block font-semibold">Intent</span>
                 <span className="font-bold text-emerald-400 uppercase block truncate">{lastMessageMeta?.intent || "General"}</span>
               </div>
@@ -118,10 +118,10 @@ export function AgentInspectorDrawer({ isOpen, onClose, lastMessageMeta }: Agent
               return (
                 <div
                   key={i}
-                  className="flex items-center justify-between p-3 rounded-2xl theme-card border border-[var(--border-subtle)] text-xs hover:border-[var(--accent-primary)] transition-all"
+                  className="flex items-center justify-between p-3 rounded-lg theme-card border border-[var(--border-subtle)] text-xs hover:border-[var(--accent-primary)] transition-all"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-lg">{agentIcons[ag.name] || "🤖"}</span>
+                    <span className="font-mono text-xs text-[var(--text-muted)]">{agentIcons[ag.name] || "--"}</span>
                     <div>
                       <div className="flex items-center gap-2">
                         <h5 className="font-bold text-[var(--text-primary)]">{ag.name}</h5>

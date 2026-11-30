@@ -1,49 +1,64 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { useEffect, useState } from "react"
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
+import { AGENTS } from "@/lib/agents"
+import { LogoMark } from "@/components/brand/Logo"
 
+/*
+  While the backend works, cycle through the agents in pipeline order so the
+  customer sees the desk is busy on *their* message, not just "typing".
+  Illustrative pacing; the real trace is in the staff inspector.
+*/
 export function TypingIndicator() {
+  const reduce = useReducedMotion()
+  const [i, setI] = useState(0)
+
+  useEffect(() => {
+    if (reduce) return
+    const t = setInterval(() => setI((n) => Math.min(n + 1, AGENTS.length - 2)), 650)
+    return () => clearInterval(t)
+  }, [reduce])
+
+  const agent = AGENTS[i]
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 8 }}
       transition={{ duration: 0.2 }}
-      className="flex gap-3.5 px-1 py-1.5"
+      className="flex gap-3 px-1 py-1.5"
+      role="status"
+      aria-live="polite"
     >
-      {/* Avatar */}
-      <div className="flex-shrink-0 mt-0.5 relative">
-        <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-emerald-500 via-teal-600 to-cyan-600 flex items-center justify-center text-white shadow-md ring-2 ring-emerald-400/30">
-          <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
+      <LogoMark size={32} spinning className="shrink-0 mt-0.5" title="ISE is working" />
+      <div className="flex flex-col gap-1.5 min-w-0">
+        <div className="h-5 overflow-hidden text-xs">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={agent.id}
+              initial={{ y: 10, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -10, opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="flex items-center gap-1.5 text-[var(--text-muted)]"
+            >
+              <agent.icon className="w-3.5 h-3.5 text-[var(--accent-primary)]" aria-hidden />
+              <span className="text-[var(--text-primary)] font-medium">{agent.name}</span>
+              <span>· {agent.doing.toLowerCase()}…</span>
+            </motion.div>
+          </AnimatePresence>
         </div>
-        <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-slate-900 rounded-full" />
-      </div>
-
-      {/* Indicator Bubble */}
-      <div className="flex flex-col gap-1.5">
-        <div className="flex items-center gap-2 px-1 text-xs">
-          <span className="font-semibold text-slate-700 dark:text-slate-200">Support Specialist</span>
-          <span className="text-[10px] text-indigo-500 dark:text-indigo-400 animate-pulse">Checking records & drafting...</span>
-        </div>
-
-        <div className="px-4 py-3 rounded-2xl rounded-tl-xs theme-card">
-          <div className="flex gap-1.5 items-center">
-            {[0, 1, 2].map(i => (
-              <motion.span
-                key={i}
-                animate={{ y: [0, -4, 0], opacity: [0.4, 1, 0.4] }}
-                transition={{
-                  duration: 0.8,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: i * 0.16,
-                }}
-                className="block w-2 h-2 rounded-full bg-[var(--accent-primary)]"
-              />
-            ))}
-          </div>
+        <div className="flex gap-1" aria-hidden>
+          {AGENTS.map((a, n) => (
+            <span
+              key={a.id}
+              className={`h-1 w-4 rounded-full transition-colors duration-300 ${
+                n < i ? "bg-[var(--text-muted)]" : n === i ? "bg-[var(--accent-primary)]" : "bg-[var(--border-default)]"
+              }`}
+            />
+          ))}
         </div>
       </div>
     </motion.div>

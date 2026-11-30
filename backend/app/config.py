@@ -13,8 +13,8 @@ class Settings(BaseSettings):
 
     # LLM (Groq via LiteLLM)
     groq_api_key: str = ""
-    groq_model_primary: str = "groq/llama-3.3-70b-versatile"
-    groq_model_fast: str = "groq/llama-3.1-8b-instant"
+    groq_model_primary: str = "groq/openai/gpt-oss-120b"
+    groq_model_fast: str = "groq/openai/gpt-oss-20b"
 
     # Database
     database_url: str = "postgresql+asyncpg://ise:ise_dev_password@localhost:5432/ise_db"

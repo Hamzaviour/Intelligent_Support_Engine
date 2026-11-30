@@ -20,9 +20,9 @@ export function AccessDenied({
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-md w-full theme-card rounded-3xl p-8 border border-[var(--border-default)] shadow-2xl bg-[var(--bg-surface)]"
+        className="max-w-md w-full theme-card rounded-lg p-8 border border-[var(--border-default)] shadow-lg bg-[var(--bg-surface)]"
       >
-        <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-500 flex items-center justify-center mx-auto mb-5 shadow-lg">
+        <div className="w-16 h-16 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-500 flex items-center justify-center mx-auto mb-5 shadow-lg">
           <ShieldAlert className="w-8 h-8" />
         </div>
 
@@ -41,8 +41,8 @@ export function AccessDenied({
 
         <div className="mt-6 pt-6 border-t border-[var(--border-subtle)] flex flex-col gap-2.5">
           <Link
-            href="/"
-            className="w-full py-3 px-4 rounded-xl gradient-btn text-xs font-bold shadow-md flex items-center justify-center gap-2 group"
+            href="/chat"
+            className="w-full py-3 px-4 rounded-md gradient-btn text-xs font-bold shadow-md flex items-center justify-center gap-2 group"
           >
             <MessageSquare className="w-4 h-4" />
             <span>Return to AI Support Chat</span>
@@ -50,7 +50,7 @@ export function AccessDenied({
 
           <Link
             href="/login"
-            className="w-full py-2.5 px-4 rounded-xl theme-card text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors border border-[var(--border-subtle)] flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 px-4 rounded-md theme-card text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors border border-[var(--border-subtle)] flex items-center justify-center gap-1.5"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Switch to Support Staff Account</span>

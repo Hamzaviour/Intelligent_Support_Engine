@@ -115,12 +115,12 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
     const msg: Message = {
       id: Date.now().toString(),
       role: "assistant",
-      content: "✅ **Refund Approved**: Full refund of $89.99 has been approved and dispatched. Ticket status set to RESOLVED.",
+      content: "**Refund Approved**: Full refund of $89.99 has been approved and dispatched. Ticket status set to RESOLVED.",
       timestamp: new Date(),
       agent: "Refund Agent (Action)",
     }
     setMessages(prev => [...prev, msg])
-    showToast("✅ Refund approved & ticket status updated to RESOLVED!")
+    showToast("Refund approved & ticket status updated to RESOLVED!")
   }
 
   const handleRequestInfo = () => {
@@ -131,12 +131,12 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
     const msg: Message = {
       id: Date.now().toString(),
       role: "assistant",
-      content: "ℹ️ **Information Requested**: Please provide a photo of the damaged package so our claims team can finalize inspection.",
+      content: "ℹ**Information Requested**: Please provide a photo of the damaged package so our claims team can finalize inspection.",
       timestamp: new Date(),
       agent: "Support Specialist",
     }
     setMessages(prev => [...prev, msg])
-    showToast("ℹ️ Information request sent to customer & ticket set to IN PROGRESS.")
+    showToast("ℹInformation request sent to customer & ticket set to IN PROGRESS.")
   }
 
   const handleEscalate = () => {
@@ -147,12 +147,12 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
     const msg: Message = {
       id: Date.now().toString(),
       role: "assistant",
-      content: "🚨 **Escalated**: Ticket transferred to Support Lead Sarah Connor for priority resolution.",
+      content: "**Escalated**: Ticket transferred to Support Lead Sarah Connor for priority resolution.",
       timestamp: new Date(),
       agent: "Escalation Agent",
     }
     setMessages(prev => [...prev, msg])
-    showToast("🚨 Ticket escalated to Support Lead & status updated!")
+    showToast("Ticket escalated to Support Lead & status updated!")
   }
 
   const handleCloseTicket = () => {
@@ -163,12 +163,12 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
     const msg: Message = {
       id: Date.now().toString(),
       role: "assistant",
-      content: "🔒 **Ticket Closed**: Issue marked as fully resolved and archived in system.",
+      content: "**Ticket Closed**: Issue marked as fully resolved and archived in system.",
       timestamp: new Date(),
       agent: "Ticket Agent",
     }
     setMessages(prev => [...prev, msg])
-    showToast("🔒 Ticket closed & status updated to RESOLVED!")
+    showToast("Ticket closed & status updated to RESOLVED!")
 
     // Immediately navigate back to Tickets page
     if (onBack) {
@@ -184,12 +184,12 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
     const msg: Message = {
       id: Date.now().toString(),
       role: "assistant",
-      content: "🔓 **Ticket Reopened**: Ticket has been restored to active queue.",
+      content: "**Ticket Reopened**: Ticket has been restored to active queue.",
       timestamp: new Date(),
       agent: "Ticket Agent",
     }
     setMessages(prev => [...prev, msg])
-    showToast("🔓 Ticket reopened and status set to OPEN!")
+    showToast("Ticket reopened and status set to OPEN!")
   }
 
   const handleTechLeadOverride = () => {
@@ -203,12 +203,12 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
     const msg: Message = {
       id: Date.now().toString(),
       role: "assistant",
-      content: "⚡ **Tech Lead Superuser Override**: Executive resolution granted. System threshold limits bypassed ($250.00 override processed).",
+      content: "**Tech Lead Superuser Override**: Executive resolution granted. System threshold limits bypassed ($250.00 override processed).",
       timestamp: new Date(),
       agent: "David Tech (Tech Lead)",
     }
     setMessages(prev => [...prev, msg])
-    showToast("⚡ Tech Lead superuser override applied!")
+    showToast("Tech Lead superuser override applied!")
   }
 
   const handleAISummaryAction = (action: string) => {
@@ -220,9 +220,9 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
   const [isInternalNote, setIsInternalNote] = useState(false)
 
   const smartReplies = [
-    { label: "⚡ Apologize & Approve Refund", text: "I'm deeply sorry for the damaged package. I have processed a full refund of $89.99 to your original payment method." },
-    { label: "⚡ Request Photo Proof", text: "To finalize your claims request, could you please upload or send a photo showing the package damage?" },
-    { label: "⚡ Offer Replacement", text: "We can immediately dispatch a priority replacement item to your address at no extra cost. Would you prefer a replacement?" },
+    { label: "Apologize & Approve Refund", text: "I'm deeply sorry for the damaged package. I have processed a full refund of $89.99 to your original payment method." },
+    { label: "Request Photo Proof", text: "To finalize your claims request, could you please upload or send a photo showing the package damage?" },
+    { label: "Offer Replacement", text: "We can immediately dispatch a priority replacement item to your address at no extra cost. Would you prefer a replacement?" },
   ]
 
   const handleSendResponse = async () => {
@@ -232,13 +232,13 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
       const internalMsg: Message = {
         id: Date.now().toString(),
         role: "agent",
-        content: `🔒 **Internal Staff Note**: ${messageInput}`,
+        content: `**Internal Staff Note**: ${messageInput}`,
         timestamp: new Date(),
         agent: "Staff Private Note",
       }
       setMessages(prev => [...prev, internalMsg])
       setMessageInput("")
-      showToast("🔒 Private internal note saved to ticket history.")
+      showToast("Private internal note saved to ticket history.")
       return
     }
 
@@ -276,7 +276,7 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
             initial={{ opacity: 0, y: -20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            className="absolute top-2 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-2xl flex items-center gap-2 border border-slate-700"
+            className="absolute top-2 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-lg bg-slate-900 text-white text-xs font-bold shadow-lg flex items-center gap-2 border border-slate-700"
           >
             <Check className="w-4 h-4 text-emerald-400" />
             <span>{actionFeedback}</span>
@@ -285,13 +285,13 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
       </AnimatePresence>
 
       {/* Conversation Panel */}
-      <div className="lg:col-span-2 flex flex-col theme-card rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-sm">
+      <div className="lg:col-span-2 flex flex-col theme-card rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden shadow-sm">
         {/* Header */}
         <div className="flex items-center gap-3 p-4 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
           {onBack && (
             <button
               onClick={onBack}
-              className="p-2 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors rounded-xl hover:bg-[var(--bg-hover)]"
+              className="p-2 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors rounded-md hover:bg-[var(--bg-hover)]"
               title="Back to Tickets List"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -354,28 +354,28 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
           <div className="flex items-center gap-2 mb-1">
             <button
               onClick={() => setIsInternalNote(false)}
-              className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3 py-1 rounded-md text-xs font-bold transition-all ${
                 !isInternalNote
                   ? "bg-[var(--accent-primary)] text-white shadow-xs"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
-              💬 Public Reply
+              Public Reply
             </button>
             <button
               onClick={() => setIsInternalNote(true)}
-              className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3 py-1 rounded-md text-xs font-bold transition-all ${
                 isInternalNote
                   ? "bg-amber-500 text-white shadow-xs"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
-              🔒 Internal Private Note
+              Internal Private Note
             </button>
           </div>
 
           <div className="flex gap-2.5">
-            <button className="p-2.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors rounded-xl hover:bg-[var(--bg-hover)] border border-[var(--border-subtle)]">
+            <button className="p-2.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors rounded-md hover:bg-[var(--bg-hover)] border border-[var(--border-subtle)]">
               <Paperclip className="w-4 h-4" />
             </button>
             <input
@@ -384,7 +384,7 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
               onChange={(e) => setMessageInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSendResponse()}
               placeholder={isInternalNote ? "Type private internal staff note (visible only to agents)..." : "Type public customer response... (Press Enter to send)"}
-              className={`flex-1 border rounded-xl px-4 py-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none transition-all shadow-xs ${
+              className={`flex-1 border rounded-md px-4 py-2.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none transition-all shadow-xs ${
                 isInternalNote
                   ? "bg-amber-500/10 border-amber-500/30 focus:ring-2 focus:ring-amber-500"
                   : "bg-[var(--bg-base)] border-[var(--border-default)] focus:ring-2 focus:ring-[var(--accent-primary)]"
@@ -394,7 +394,7 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
             <button
               onClick={handleSendResponse}
               disabled={!messageInput.trim() || isLoading}
-              className={`px-4 py-2.5 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5 font-bold text-xs ${
+              className={`px-4 py-2.5 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-md transition-all shadow-md flex items-center justify-center gap-1.5 font-bold text-xs ${
                 isInternalNote ? "bg-amber-500 hover:bg-amber-600" : "gradient-btn"
               }`}
             >
@@ -408,7 +408,7 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
       {/* Right Sidebar: Customer Profile & Quick Actions */}
       <div className="space-y-4">
         {/* Customer Info Card */}
-        <div className="theme-card rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-5 shadow-sm">
+        <div className="theme-card rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-5 shadow-sm">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-11 h-11 rounded-full gradient-btn flex items-center justify-center text-white font-bold text-sm shadow-xs">
               AM
@@ -422,7 +422,7 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
             <div className="flex justify-between">
               <span className="text-[var(--text-muted)]">Customer Tier</span>
               <span className="text-amber-500 font-bold bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20 text-[10px]">
-                👑 VIP Gold
+                VIP Gold
               </span>
             </div>
             <div className="flex justify-between">
@@ -450,14 +450,14 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
         />
 
         {/* Quick Actions Panel */}
-        <div className="theme-card rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-5 shadow-sm">
+        <div className="theme-card rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-5 shadow-sm">
           <h3 className="text-xs font-bold text-[var(--text-primary)] mb-3 uppercase tracking-wider">
             Staff Quick Actions
           </h3>
           <div className="space-y-2">
             <button
               onClick={handleApproveRefund}
-              className="w-full py-2.5 px-3 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 text-xs font-bold rounded-xl transition-all border border-emerald-500/20 flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-3 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 text-xs font-bold rounded-md transition-all border border-emerald-500/20 flex items-center justify-center gap-2"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Approve Refund ($89.99)</span>
@@ -465,7 +465,7 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
 
             <button
               onClick={handleRequestInfo}
-              className="w-full py-2.5 px-3 bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 text-xs font-bold rounded-xl transition-all border border-amber-500/20 flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-3 bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 text-xs font-bold rounded-md transition-all border border-amber-500/20 flex items-center justify-center gap-2"
             >
               <HelpCircle className="w-4 h-4" />
               <span>Request More Info</span>
@@ -474,15 +474,15 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
             {isTechLead && (
               <button
                 onClick={handleTechLeadOverride}
-                className="w-full py-2.5 px-3 bg-gradient-to-r from-purple-600/20 to-indigo-600/20 hover:from-purple-600/30 hover:to-indigo-600/30 text-purple-400 text-xs font-bold rounded-xl transition-all border border-purple-500/30 flex items-center justify-center gap-2 shadow-xs"
+                className="w-full py-2.5 px-3 bg-indigo-500/15 hover:bg-indigo-500/25 text-purple-400 text-xs font-bold rounded-md transition-all border border-purple-500/30 flex items-center justify-center gap-2 shadow-xs"
               >
-                <span>⚡ System Admin Superuser Override ($250+)</span>
+                <span>System Admin Superuser Override ($250+)</span>
               </button>
             )}
 
             <button
               onClick={handleEscalate}
-              className="w-full py-2.5 px-3 bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 text-xs font-bold rounded-xl transition-all border border-rose-500/20 flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-3 bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 text-xs font-bold rounded-md transition-all border border-rose-500/20 flex items-center justify-center gap-2"
             >
               <AlertTriangle className="w-4 h-4" />
               <span>Escalate to Lead</span>
@@ -490,7 +490,7 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
 
             <button
               onClick={handleCloseTicket}
-              className="w-full py-2.5 px-3 bg-[var(--bg-elevated)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] text-xs font-bold rounded-xl transition-all border border-[var(--border-subtle)] flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-3 bg-[var(--bg-elevated)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] text-xs font-bold rounded-md transition-all border border-[var(--border-subtle)] flex items-center justify-center gap-2"
             >
               <ShieldCheck className="w-4 h-4" />
               <span>Close Ticket & Return to Queue</span>

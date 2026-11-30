@@ -17,7 +17,7 @@ export default function KnowledgePage() {
       <Navbar hideMiddleNav={true} />
       <div className="flex-1 flex relative">
         <Sidebar currentPage={currentPage} onNavigate={setCurrentPage} />
-        <main className="ml-[256px] flex-1 p-6 overflow-y-auto">
+        <main className="ml-16 md:ml-[256px] flex-1 min-w-0 p-4 md:p-6 overflow-y-auto">
           {!isStaff ? (
             <AccessDenied title="Knowledge Base Restricted: Staff Only" description="Company policy documents and resolution templates are restricted to Support Agents and Staff." />
           ) : (

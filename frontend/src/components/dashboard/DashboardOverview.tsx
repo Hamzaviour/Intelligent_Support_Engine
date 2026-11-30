@@ -12,6 +12,7 @@ import {
   Star,
 } from "lucide-react"
 import { useTickets, Ticket as TicketItem } from "@/lib/TicketContext"
+import { useAuth } from "@/lib/AuthContext"
 
 interface MetricCardProps {
   title: string
@@ -33,11 +34,11 @@ function MetricCard({ title, value, change, changeType = "neutral", icon, iconCo
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="theme-card rounded-2xl p-4 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm"
+      className="theme-card rounded-lg p-4 bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm"
     >
       <div className="flex items-center justify-between mb-3">
         <span className="text-xs font-semibold text-[var(--text-muted)]">{title}</span>
-        <div className={`w-8 h-8 bg-[var(--bg-elevated)] rounded-xl flex items-center justify-center ${iconColor}`}>
+        <div className={`w-8 h-8 bg-[var(--bg-elevated)] rounded-md flex items-center justify-center ${iconColor}`}>
           {icon}
         </div>
       </div>
@@ -60,6 +61,12 @@ function MetricCard({ title, value, change, changeType = "neutral", icon, iconCo
 export function DashboardOverview() {
   const [timeRange, setTimeRange] = useState<"24h" | "7d" | "30d">("7d")
   const { tickets } = useTickets()
+  const { user } = useAuth()
+  const [greeting] = useState(() => {
+    const h = new Date().getHours()
+    return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"
+  })
+  const today = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })
 
   const getTimeCutoff = (range: "24h" | "7d" | "30d") => {
     const now = Date.now()
@@ -107,12 +114,17 @@ export function DashboardOverview() {
   return (
     <div className="space-y-6 font-sans">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[var(--border-subtle)]">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">Operations Dashboard</h1>
-          <p className="text-xs text-[var(--text-muted)] mt-0.5">Real-time support telemetry & 10-Agent orchestra overview</p>
+          <p className="eyebrow" suppressHydrationWarning>{today}</p>
+          <h1 className="font-display text-3xl tracking-[-0.025em] text-[var(--text-primary)] mt-1" suppressHydrationWarning>
+            {greeting}{user?.name ? `, ${user.name.split(" ")[0]}` : ""}.
+          </h1>
+          <p className="text-sm text-[var(--text-muted)] mt-1">
+            {openTicketsCount} open {openTicketsCount === 1 ? "ticket" : "tickets"} on the desk. Press <kbd className="ise-kbd">Ctrl K</kbd> to jump anywhere.
+          </p>
         </div>
-        <div className="flex gap-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-1 shadow-xs">
+        <div className="flex gap-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-md p-1 shadow-xs">
           {(["24h", "7d", "30d"] as const).map((range) => (
             <button
               key={range}
@@ -182,7 +194,7 @@ export function DashboardOverview() {
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Recent Tickets */}
-        <div className="lg:col-span-2 theme-card rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
+        <div className="lg:col-span-2 theme-card rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
           <div className="p-4 border-b border-[var(--border-subtle)] flex items-center justify-between">
             <h2 className="text-sm font-bold text-[var(--text-primary)]">Recent Live Tickets</h2>
             <span className="text-[10px] font-bold text-indigo-500 bg-indigo-500/10 px-2 py-0.5 rounded-full border border-indigo-500/20">Auto-Categorized</span>
@@ -216,7 +228,7 @@ export function DashboardOverview() {
         </div>
 
         {/* Activity Feed */}
-        <div className="theme-card rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
+        <div className="theme-card rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
           <div className="p-4 border-b border-[var(--border-subtle)]">
             <h2 className="text-sm font-bold text-[var(--text-primary)]">Multi-Agent Activity Feed</h2>
           </div>
